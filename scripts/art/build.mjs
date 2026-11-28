@@ -164,11 +164,12 @@ for (const x of await rd('ermakov.json')) {
     license: 'Public domain (author died 1916)', image: x.image, imageOriginal: x.image });
 }
 // ---------- Library of Congress: single prints chosen by hand (data/art/raw/loc.json) ----------
-// pictures made from the LoC's own files (no fetch); each record names its makers and the last one's death
+// pictures made from the LoC's own files: by hand, or fetched from tile.loc.gov when a record gives "image" (Prokudin-Gorskii's
+// Mugan and Baku photographs, 1912); each record names its makers and the last one's death
 for (const x of await rd('loc.json')) {
-  push({ id: x.id, source: 'loc', title: x.title, artist: x.artist, artistDied: x.artistDied, dateText: x.dateText, yearStart: x.year, yearEnd: x.year, medium: 'graphics',
+  push({ id: x.id, source: 'loc', title: x.title, artist: x.artist, artistDied: x.artistDied, dateText: x.dateText, yearStart: x.year, yearEnd: x.year, medium: x.medium ?? 'graphics',
     mediumText: x.mediumText, place: x.place, placeText: x.place, institution: 'Library of Congress', accession: x.accession, credit: x.credit, url: x.url,
-    license: 'Public domain (no known restrictions)', image: x.url, imageOriginal: x.url });
+    license: 'Public domain (no known restrictions)', image: x.image ?? x.url, imageOriginal: x.image ?? x.url });
 }
 // ---------- Molla Nəsrəddin's caricatures, 1906–1914 and 1922–1923 (National Library of Azerbaijan) ----------
 // data/art/raw/molla-nasreddin.json: the coloured pages (covers, back pages, centre spreads) of the
@@ -189,8 +190,8 @@ for (const x of vam) {
 }
 
 // ---------- Commons + Wikidata ----------
-const PLACE_AZ = { Gobustan: 'Qobustan', Nakhchivan: 'Naxçıvan', Shirvan: 'Şirvan', Quba: 'Quba', Karabakh: 'Qarabağ', Ganja: 'Gəncə', Baku: 'Bakı', Tabriz: 'Təbriz', Sheki: 'Şəki', Gazakh: 'Qazax', Mingachevir: 'Mingəçevir', Beylagan: 'Beyləqan', Barda: 'Bərdə', Lahij: 'Lahıc', Gabala: 'Qəbələ' };
-const PLACE_RU = { Gobustan: 'Гобустан', Nakhchivan: 'Нахчыван', Shirvan: 'Ширван', Quba: 'Губа', Karabakh: 'Карабах', Ganja: 'Гянджа', Baku: 'Баку', Tabriz: 'Тебриз', Sheki: 'Шеки', Gazakh: 'Газах', Mingachevir: 'Мингечевир', Beylagan: 'Бейлаган', Barda: 'Барда', Lahij: 'Лагич', Gabala: 'Габала' };
+const PLACE_AZ = { Gobustan: 'Qobustan', Nakhchivan: 'Naxçıvan', Shirvan: 'Şirvan', Quba: 'Quba', Karabakh: 'Qarabağ', Ganja: 'Gəncə', Baku: 'Bakı', Tabriz: 'Təbriz', Sheki: 'Şəki', Gazakh: 'Qazax', Mingachevir: 'Mingəçevir', Beylagan: 'Beyləqan', Barda: 'Bərdə', Lahij: 'Lahıc', Gabala: 'Qəbələ', Mugan: 'Muğan' };
+const PLACE_RU = { Gobustan: 'Гобустан', Nakhchivan: 'Нахчыван', Shirvan: 'Ширван', Quba: 'Губа', Karabakh: 'Карабах', Ganja: 'Гянджа', Baku: 'Баку', Tabriz: 'Тебриз', Sheki: 'Шеки', Gazakh: 'Газах', Mingachevir: 'Мингечевир', Beylagan: 'Бейлаган', Barda: 'Барда', Lahij: 'Лагич', Gabala: 'Габала', Mugan: 'Мугань' };
 const KIND_RU = { khachkar: 'Хачкар', gravestone: 'Надгробие' };
 const KIND_AZ = { khachkar: 'Xaçdaş', gravestone: 'Məzar daşı' };
 const looksFile = (t) => /^(?:file:)?(?:img|dsc|dscn|p\d|_dsc|screenshot|photo|image|pict|dscf|\d{6,})/i.test(t.replace(/^File:/, ''));
