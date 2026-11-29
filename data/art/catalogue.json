@@ -13511,6 +13511,56 @@
    "imageSrc": "https://tile.loc.gov/image-services/iiif/public:gdc:2018689291:nplc002_0063a/full/pct:100.0/0/default.jpg"
   },
   {
+   "id": "loc-2018689293",
+   "source": "loc",
+   "title": {
+    "az": "Dərbənd quberniyası: coğrafi kart, 1856",
+    "ru": "Губерния Дербентская: географическая карточка, 1856",
+    "en": "Derbent governorate: a geography card, 1856"
+   },
+   "dateText": "1856",
+   "yearStart": 1856,
+   "yearEnd": 1856,
+   "medium": "graphics",
+   "mediumText": "hand-coloured engraved card from the set «Новая национальная и подробная география Российской империи», No. 80",
+   "place": "Derbent",
+   "placeText": "Derbent",
+   "institution": "Library of Congress",
+   "accession": "LCCN 2018689293",
+   "credit": "Library of Congress, World Digital Library (original: National Library of Russia)",
+   "url": "https://www.loc.gov/item/2018689293/",
+   "license": "Public domain (no known restrictions)",
+   "imageOriginal": "https://tile.loc.gov/image-services/iiif/public:gdc:2018689293:nplc002_0065b/full/pct:100.0/0/default.jpg",
+   "period": "c19",
+   "imageStatus": "free",
+   "imageSrc": "https://tile.loc.gov/image-services/iiif/public:gdc:2018689293:nplc002_0065b/full/pct:100.0/0/default.jpg"
+  },
+  {
+   "id": "loc-2018689293-b",
+   "source": "loc",
+   "title": {
+    "az": "Dərbənd quberniyası: kartın arxası — «xüsusiyyətlər», Dərbənd və Quba, 1856",
+    "ru": "Губерния Дербентская: оборот карточки — «Особенности», Дербент и Куба, 1856",
+    "en": "Derbent governorate: the back of the card, «particulars», Derbent and Quba, 1856"
+   },
+   "dateText": "1856",
+   "yearStart": 1856,
+   "yearEnd": 1856,
+   "medium": "graphics",
+   "mediumText": "hand-coloured engraved card from the set «Новая национальная и подробная география Российской империи», No. 80",
+   "place": "Quba",
+   "placeText": "Quba",
+   "institution": "Library of Congress",
+   "accession": "LCCN 2018689293",
+   "credit": "Library of Congress, World Digital Library (original: National Library of Russia)",
+   "url": "https://www.loc.gov/item/2018689293/",
+   "license": "Public domain (no known restrictions)",
+   "imageOriginal": "https://tile.loc.gov/image-services/iiif/public:gdc:2018689293:nplc002_0065a/full/pct:100.0/0/default.jpg",
+   "period": "c19",
+   "imageStatus": "free",
+   "imageSrc": "https://tile.loc.gov/image-services/iiif/public:gdc:2018689293:nplc002_0065a/full/pct:100.0/0/default.jpg"
+  },
+  {
    "id": "commons-oriental-rugs-antique-and-modern-1922-14593939848-1e3c4mu",
    "source": "commons",
    "title": {
