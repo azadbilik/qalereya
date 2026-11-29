@@ -699,5 +699,127 @@
   "credit": "Library of Congress, Prints and Photographs (Prokudin-Gorskii Collection)",
   "url": "https://www.loc.gov/item/2018679932/",
   "image": "https://tile.loc.gov/storage-services/service/pnp/ppem/02000/02050v.jpg"
+ },
+ {
+  "id": "loc-2013593019",
+  "title": {
+   "az": "«Persiyanın ən görkəmli şəhərlərinin müxtəlif görünüşləri» (Homann, 1762)",
+   "ru": "«Различные виды знатнейших городов Персии» (Гоман, 1762)",
+   "en": "«Various views of the foremost towns of Persia» (Homann, 1762)"
+  },
+  "place": "Baku",
+  "image": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7421:g7421a:ct003749/full/pct:25/0/default.jpg",
+  "artist": "Johann Baptist Homann (1663–1724) and Homann Heirs",
+  "artistDied": 1724,
+  "dateText": "1762",
+  "year": 1762,
+  "mediumText": "hand-coloured copper engraving, 14 views on one sheet",
+  "credit": "Library of Congress, Geography and Map Division",
+  "url": "https://www.loc.gov/item/2013593019/",
+  "accession": "LCCN 2013593019; G7421.A1 1762 .H6"
+ },
+ {
+  "id": "loc-2013593019-baku",
+  "title": {
+   "az": "Bakı, Xəzər sahilində (Homann, 1762)",
+   "ru": "Баку на Каспийском море (Гоман, 1762)",
+   "en": "Baku on the Caspian (Homann, 1762)"
+  },
+  "place": "Baku",
+  "image": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7421:g7421a:ct003749/2016,2089,1686,1254/pct:50/0/default.jpg",
+  "artist": "Johann Baptist Homann (1663–1724) and Homann Heirs",
+  "artistDied": 1724,
+  "dateText": "1762",
+  "year": 1762,
+  "mediumText": "hand-coloured copper engraving, 14 views on one sheet",
+  "credit": "Library of Congress, Geography and Map Division",
+  "url": "https://www.loc.gov/item/2013593019/",
+  "accession": "LCCN 2013593019; G7421.A1 1762 .H6"
+ },
+ {
+  "id": "loc-2013593019-shamakhi",
+  "title": {
+   "az": "Şamaxı, Şirvan dağlarında (Homann, 1762)",
+   "ru": "Шемаха в горах Ширвана (Гоман, 1762)",
+   "en": "Shamakhi in the mountains of Shirvan (Homann, 1762)"
+  },
+  "place": "Shamakhi",
+  "image": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7421:g7421a:ct003749/5394,2089,1691,1254/pct:50/0/default.jpg",
+  "artist": "Johann Baptist Homann (1663–1724) and Homann Heirs",
+  "artistDied": 1724,
+  "dateText": "1762",
+  "year": 1762,
+  "mediumText": "hand-coloured copper engraving, 14 views on one sheet",
+  "credit": "Library of Congress, Geography and Map Division",
+  "url": "https://www.loc.gov/item/2013593019/",
+  "accession": "LCCN 2013593019; G7421.A1 1762 .H6"
+ },
+ {
+  "id": "loc-2013593019-derbent",
+  "title": {
+   "az": "Dərbənd (Homann, 1762)",
+   "ru": "Дербент (Гоман, 1762)",
+   "en": "Derbent (Homann, 1762)"
+  },
+  "place": "Derbent",
+  "image": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7421:g7421a:ct003749/2016,727,1686,1348/pct:50/0/default.jpg",
+  "artist": "Johann Baptist Homann (1663–1724) and Homann Heirs",
+  "artistDied": 1724,
+  "dateText": "1762",
+  "year": 1762,
+  "mediumText": "hand-coloured copper engraving, 14 views on one sheet",
+  "credit": "Library of Congress, Geography and Map Division",
+  "url": "https://www.loc.gov/item/2013593019/",
+  "accession": "LCCN 2013593019; G7421.A1 1762 .H6"
+ },
+ {
+  "id": "loc-2013593019-ardabil",
+  "title": {
+   "az": "Ərdəbil (Homann, 1762)",
+   "ru": "Ардебиль (Гоман, 1762)",
+   "en": "Ardabil (Homann, 1762)"
+  },
+  "place": "Ardabil",
+  "image": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd7:g7421:g7421a:ct003749/5394,3407,1691,1264/pct:50/0/default.jpg",
+  "artist": "Johann Baptist Homann (1663–1724) and Homann Heirs",
+  "artistDied": 1724,
+  "dateText": "1762",
+  "year": 1762,
+  "mediumText": "hand-coloured copper engraving, 14 views on one sheet",
+  "credit": "Library of Congress, Geography and Map Division",
+  "url": "https://www.loc.gov/item/2013593019/",
+  "accession": "LCCN 2013593019; G7421.A1 1762 .H6"
+ },
+ {
+  "id": "loc-2018689291",
+  "title": {
+   "az": "Şamaxı quberniyası: coğrafi kart, 1856",
+   "ru": "Губерния Шемахинская: географическая карточка, 1856",
+   "en": "Shamakhi governorate: a geography card, 1856"
+  },
+  "place": "Shamakhi",
+  "image": "https://tile.loc.gov/image-services/iiif/public:gdc:2018689291:nplc002_0063b/full/pct:100.0/0/default.jpg",
+  "dateText": "1856",
+  "year": 1856,
+  "mediumText": "hand-coloured engraved card from the set «Новая национальная и подробная география Российской империи», No. 79",
+  "credit": "Library of Congress, World Digital Library (original: National Library of Russia)",
+  "url": "https://www.loc.gov/item/2018689291/",
+  "accession": "LCCN 2018689291"
+ },
+ {
+  "id": "loc-2018689291-b",
+  "title": {
+   "az": "Şamaxı quberniyası: kartın arxası — «xüsusiyyətlər» və şəhərlər, 1856",
+   "ru": "Губерния Шемахинская: оборот карточки — «Особенности» и города, 1856",
+   "en": "Shamakhi governorate: the back of the card, «particulars» and towns, 1856"
+  },
+  "place": "Shamakhi",
+  "image": "https://tile.loc.gov/image-services/iiif/public:gdc:2018689291:nplc002_0063a/full/pct:100.0/0/default.jpg",
+  "dateText": "1856",
+  "year": 1856,
+  "mediumText": "hand-coloured engraved card from the set «Новая национальная и подробная география Российской империи», No. 79",
+  "credit": "Library of Congress, World Digital Library (original: National Library of Russia)",
+  "url": "https://www.loc.gov/item/2018689291/",
+  "accession": "LCCN 2018689291"
  }
 ]
