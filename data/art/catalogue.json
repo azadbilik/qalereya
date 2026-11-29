@@ -1,5 +1,5 @@
 {
- "built": "2026-11-28",
+ "built": "2026-11-29",
  "periods": [
   {
    "id": "prehistory",
@@ -21766,6 +21766,35 @@
    "height": 2189,
    "protectedReason": "maker unknown, modern work",
    "imageStatus": "protected"
+  },
+  {
+   "id": "commons-shusha-1900",
+   "source": "commons",
+   "file": "View of Shusha in 1900.tif",
+   "title": {
+    "az": "Şuşa şəhərinin görünüşü, 1900",
+    "ru": "Вид Шуши, 1900",
+    "en": "View of Shusha, 1900"
+   },
+   "dateText": "1900",
+   "yearStart": 1900,
+   "yearEnd": 1900,
+   "medium": "photo",
+   "mediumText": {
+    "az": "fotoşəkil",
+    "ru": "фотография",
+    "en": "photograph"
+   },
+   "place": "Shusha",
+   "placeText": "Shusha",
+   "institution": "National Archive Department of Azerbaijan",
+   "credit": "National Archive Department of Azerbaijan, via Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:View_of_Shusha_in_1900.tif",
+   "license": "Public domain",
+   "imageOriginal": "https://upload.wikimedia.org/wikipedia/commons/5/5f/View_of_Shusha_in_1900.tif",
+   "period": "c20",
+   "imageStatus": "free",
+   "imageSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/View_of_Shusha_in_1900.tif/lossy-page1-3840px-View_of_Shusha_in_1900.tif.jpg"
   },
   {
    "id": "commons-the-echo-of-the-flying-fish-cnef7m",

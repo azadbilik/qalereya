@@ -171,6 +171,14 @@ for (const x of await rd('loc.json')) {
     mediumText: x.mediumText, place: x.place, placeText: x.place, institution: 'Library of Congress', accession: x.accession, credit: x.credit, url: x.url,
     license: 'Public domain (no known restrictions)', image: x.image ?? x.url, imageOriginal: x.image ?? x.url });
 }
+// ---------- Commons files chosen by hand (data/art/raw/commons-hand.json) ----------
+// single files the Commons gatherer doesn't reach (e.g. the 1900 view of Shusha from the
+// National Archive Department of Azerbaijan); each record carries its own titles, place and licence
+for (const x of await rd('commons-hand.json')) {
+  push({ id: x.id, source: 'commons', file: x.file, title: x.title, artist: x.artist ?? '', dateText: x.dateText, yearStart: x.year, yearEnd: x.year, medium: x.medium,
+    mediumText: x.mediumText, place: x.place, placeText: x.place, institution: x.institution, accession: x.accession ?? '', credit: x.credit, url: x.url,
+    license: x.license, image: x.image, imageOriginal: x.imageOriginal ?? x.image });
+}
 // ---------- Molla Nəsrəddin's caricatures, 1906–1914 and 1922–1923 (National Library of Azerbaijan) ----------
 // data/art/raw/molla-nasreddin.json: the coloured pages (covers, back pages, centre spreads) of the
 // Tiflis issues and the Baku issues of 1922–1923 (1929 left out: Hüseyn Əliyev, †1991, drew for it), found by colour in the library's PDFs; pictures made from them (no fetch). The artists
