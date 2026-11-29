@@ -853,5 +853,101 @@
   "credit": "Library of Congress, World Digital Library (original: National Library of Russia)",
   "url": "https://www.loc.gov/item/2018689293/",
   "accession": "LCCN 2018689293"
+ },
+ {
+  "id": "loc-2018689292",
+  "title": {
+   "az": "Qafqaz diyarı: coğrafi kart, 1856",
+   "ru": "Кавказский край: географическая карточка, 1856",
+   "en": "The Caucasus territory: a geography card, 1856"
+  },
+  "place": "Caucasus",
+  "image": "https://tile.loc.gov/image-services/iiif/public:gdc:2018689292:nplc002_0064b/full/pct:100.0/0/default.jpg",
+  "dateText": "1856",
+  "year": 1856,
+  "mediumText": "hand-coloured engraved card from the set «Новая национальная и подробная география Российской империи», No. 75",
+  "credit": "Library of Congress, World Digital Library (original: National Library of Russia)",
+  "url": "https://www.loc.gov/item/2018689292/",
+  "accession": "LCCN 2018689292"
+ },
+ {
+  "id": "loc-2018689292-b",
+  "title": {
+   "az": "Qafqaz diyarı: kartın arxası — 5 quberniyanın siyahısı, 1856",
+   "ru": "Кавказский край: оборот карточки — список пяти губерний, 1856",
+   "en": "The Caucasus territory: the back of the card, the list of its five governorates, 1856"
+  },
+  "place": "Caucasus",
+  "image": "https://tile.loc.gov/image-services/iiif/public:gdc:2018689292:nplc002_0064a/full/pct:100.0/0/default.jpg",
+  "dateText": "1856",
+  "year": 1856,
+  "mediumText": "hand-coloured engraved card from the set «Новая национальная и подробная география Российской империи», No. 75",
+  "credit": "Library of Congress, World Digital Library (original: National Library of Russia)",
+  "url": "https://www.loc.gov/item/2018689292/",
+  "accession": "LCCN 2018689292"
+ },
+ {
+  "id": "loc-2018689288",
+  "title": {
+   "az": "Tiflis quberniyası (Yelizavetpol ilə): coğrafi kart, 1856",
+   "ru": "Губерния Тифлисская (с Елисаветполем): географическая карточка, 1856",
+   "en": "Tiflis governorate (with Elisavetpol): a geography card, 1856"
+  },
+  "place": "Ganja",
+  "image": "https://tile.loc.gov/image-services/iiif/public:gdc:2018689288:nplc002_0060b/full/pct:100.0/0/default.jpg",
+  "dateText": "1856",
+  "year": 1856,
+  "mediumText": "hand-coloured engraved card from the set «Новая национальная и подробная география Российской империи», No. 76",
+  "credit": "Library of Congress, World Digital Library (original: National Library of Russia)",
+  "url": "https://www.loc.gov/item/2018689288/",
+  "accession": "LCCN 2018689288"
+ },
+ {
+  "id": "loc-2018689288-b",
+  "title": {
+   "az": "Tiflis quberniyası (Yelizavetpol ilə): kartın arxası — «xüsusiyyətlər» və şəhərlər, Yelizavetpol daxil, 1856",
+   "ru": "Губерния Тифлисская (с Елисаветполем): оборот карточки — «Особенности» и города, в том числе Елисаветполь, 1856",
+   "en": "Tiflis governorate (with Elisavetpol): the back of the card, «particulars» and towns, Elisavetpol among them, 1856"
+  },
+  "place": "Ganja",
+  "image": "https://tile.loc.gov/image-services/iiif/public:gdc:2018689288:nplc002_0060a/full/pct:100.0/0/default.jpg",
+  "dateText": "1856",
+  "year": 1856,
+  "mediumText": "hand-coloured engraved card from the set «Новая национальная и подробная география Российской империи», No. 76",
+  "credit": "Library of Congress, World Digital Library (original: National Library of Russia)",
+  "url": "https://www.loc.gov/item/2018689288/",
+  "accession": "LCCN 2018689288"
+ },
+ {
+  "id": "loc-2018689290",
+  "title": {
+   "az": "İrəvan quberniyası (Naxçıvan və Ordubad ilə): coğrafi kart, 1856",
+   "ru": "Эриванская губерния (с Нахичеванью и Ордубадом): географическая карточка, 1856",
+   "en": "Erivan governorate (with Nakhchivan and Ordubad): a geography card, 1856"
+  },
+  "place": "Nakhchivan",
+  "image": "https://tile.loc.gov/image-services/iiif/public:gdc:2018689290:nplc002_0062b/full/pct:100.0/0/default.jpg",
+  "dateText": "1856",
+  "year": 1856,
+  "mediumText": "hand-coloured engraved card from the set «Новая национальная и подробная география Российской империи», No. 78",
+  "credit": "Library of Congress, World Digital Library (original: National Library of Russia)",
+  "url": "https://www.loc.gov/item/2018689290/",
+  "accession": "LCCN 2018689290"
+ },
+ {
+  "id": "loc-2018689290-b",
+  "title": {
+   "az": "İrəvan quberniyası (Naxçıvan və Ordubad ilə): kartın arxası — «xüsusiyyətlər» və şəhərlər, Naxçıvan və Ordubad daxil, 1856",
+   "ru": "Эриванская губерния (с Нахичеванью и Ордубадом): оборот карточки — «Особенности» и города, в том числе Нахичевань и Ордубад, 1856",
+   "en": "Erivan governorate (with Nakhchivan and Ordubad): the back of the card, «particulars» and towns, Nakhchivan and Ordubad among them, 1856"
+  },
+  "place": "Nakhchivan",
+  "image": "https://tile.loc.gov/image-services/iiif/public:gdc:2018689290:nplc002_0062a/full/pct:100.0/0/default.jpg",
+  "dateText": "1856",
+  "year": 1856,
+  "mediumText": "hand-coloured engraved card from the set «Новая национальная и подробная география Российской империи», No. 78",
+  "credit": "Library of Congress, World Digital Library (original: National Library of Russia)",
+  "url": "https://www.loc.gov/item/2018689290/",
+  "accession": "LCCN 2018689290"
  }
 ]
