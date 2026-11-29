@@ -7928,6 +7928,58 @@
    "imageStatus": "none"
   },
   {
+   "id": "bsb-gmelin-1774-baku",
+   "source": "bsb",
+   "title": {
+    "az": "Bakı, dənizdən (S. Q. Qmelin, «Reise durch Russland», III, 1774)",
+    "ru": "Баку с моря (С. Г. Гмелин, «Reise durch Russland», т. III, 1774)",
+    "en": "Baku from the sea (S. G. Gmelin, «Reise durch Russland», vol. III, 1774)"
+   },
+   "artist": "after Samuel Gottlieb Gmelin (1744–1774)",
+   "dateText": "1774",
+   "yearStart": 1774,
+   "yearEnd": 1774,
+   "medium": "graphics",
+   "mediumText": "copper engraving, Tab. IX",
+   "place": "Baku",
+   "placeText": "Baku",
+   "institution": "Bayerische Staatsbibliothek",
+   "accession": "BSB 4 It.sing. 1124-3 (bsb11450087), scan 533",
+   "credit": "Bayerische Staatsbibliothek, Münchener DigitalisierungsZentrum",
+   "url": "https://www.digitale-sammlungen.de/view/bsb11450087?page=533",
+   "license": "Public domain (author died 1774)",
+   "imageOriginal": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb11450087_00533/1991,300,4908,3163/1600,/0/default.jpg",
+   "period": "early-modern",
+   "imageStatus": "free",
+   "imageSrc": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb11450087_00533/1991,300,4908,3163/1600,/0/default.jpg"
+  },
+  {
+   "id": "bsb-gmelin-1774-derbent",
+   "source": "bsb",
+   "title": {
+    "az": "Dərbənd (S. Q. Qmelin, «Reise durch Russland», III, 1774)",
+    "ru": "Дербент (С. Г. Гмелин, «Reise durch Russland», т. III, 1774)",
+    "en": "Derbent (S. G. Gmelin, «Reise durch Russland», vol. III, 1774)"
+   },
+   "artist": "after Samuel Gottlieb Gmelin (1744–1774)",
+   "dateText": "1774",
+   "yearStart": 1774,
+   "yearEnd": 1774,
+   "medium": "graphics",
+   "mediumText": "copper engraving, Tab. V",
+   "place": "Derbent",
+   "placeText": "Derbent",
+   "institution": "Bayerische Staatsbibliothek",
+   "accession": "BSB 4 It.sing. 1124-3 (bsb11450087), scan 525",
+   "credit": "Bayerische Staatsbibliothek, Münchener DigitalisierungsZentrum",
+   "url": "https://www.digitale-sammlungen.de/view/bsb11450087?page=525",
+   "license": "Public domain (author died 1774)",
+   "imageOriginal": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb11450087_00525/1925,267,4891,3101/1600,/0/default.jpg",
+   "period": "early-modern",
+   "imageStatus": "free",
+   "imageSrc": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb11450087_00525/1925,267,4891,3101/1600,/0/default.jpg"
+  },
+  {
    "id": "met-452312",
    "source": "met",
    "title": {

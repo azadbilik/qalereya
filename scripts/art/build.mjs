@@ -179,6 +179,13 @@ for (const x of await rd('commons-hand.json')) {
     mediumText: x.mediumText, place: x.place, placeText: x.place, institution: x.institution, accession: x.accession ?? '', credit: x.credit, url: x.url,
     license: x.license, image: x.image, imageOriginal: x.imageOriginal ?? x.image });
 }
+// ---------- Bavarian State Library (MDZ): plates chosen by hand (data/art/raw/bsb.json) ----------
+// e.g. the views of Baku and Derbent in S. G. Gmelin's «Reise durch Russland», vol. III (1774); images are IIIF crops of the plate
+for (const x of await rd('bsb.json')) {
+  push({ id: x.id, source: 'bsb', title: x.title, artist: x.artist, artistDied: x.artistDied, dateText: x.dateText, yearStart: x.year, yearEnd: x.year, medium: x.medium,
+    mediumText: x.mediumText, place: x.place, placeText: x.place, institution: 'Bayerische Staatsbibliothek', accession: x.accession, credit: x.credit, url: x.url,
+    license: 'Public domain (author died 1774)', image: x.image, imageOriginal: x.image });
+}
 // ---------- Molla Nəsrəddin's caricatures, 1906–1914 and 1922–1923 (National Library of Azerbaijan) ----------
 // data/art/raw/molla-nasreddin.json: the coloured pages (covers, back pages, centre spreads) of the
 // Tiflis issues and the Baku issues of 1922–1923 (1929 left out: Hüseyn Əliyev, †1991, drew for it), found by colour in the library's PDFs; pictures made from them (no fetch). The artists
