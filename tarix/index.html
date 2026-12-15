@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/shared/theme.js"></script>
-<title>Azərbaycan incəsənəti · Azad Bilik</title>
+<title>Azərbaycan incəsənəti: qədimdən bu günədək · Azad Bilik</title>
 <meta name="description" content="Azərbaycan incəsənətinin qədimdən bu günə mənbələrlə kataloqu: Qobustan qayaüstü rəsmləri, xalça, keramika, miniatür, rəngkarlıq. A sourced catalogue of Azerbaijani art from prehistory to today.">
+<link rel="canonical" href="https://azadbilik.org/qalereya/tarix/">
 <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14100D" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -214,7 +215,7 @@ let lang = (() => {
 })();
 function plural(n, one, few, many) { const r = new Intl.PluralRules('ru').select(n); return r === 'one' ? one : r === 'few' ? few : many; }
 const T = {
-  az: { doc: 'Azərbaycan incəsənəti · Azad Bilik', title: 'İncəsənət', gallery: 'Qalereya', h1: 'Azərbaycan incəsənəti',
+  az: { doc: 'Azərbaycan incəsənəti: qədimdən bu günədək · Azad Bilik', title: 'İncəsənət', gallery: 'Qalereya', h1: 'Azərbaycan incəsənəti',
     lead: 'Qobustanın qayaüstü rəsmlərindən bu günə qədər: muzeylərin və Wikimedia Commons-un açıq məlumatlarından toplanmış kataloq. Şəkil yalnız sərbəst lisenziyalı və müəllif hüququ başa çatmış əsərlər üçün göstərilir; qalanlarına saxlandığı yerə keçid verilir.',
     miniatures: 'Nizami və Füzulinin miniatürləri', maps: 'Ədəbi xəritələr', atlas: 'Atlas', music: 'Musiqi', library: 'Kitabxana', timeline: 'Zaman xətti',
     search: 'Axtar…', medium: 'Növ', allM: 'Bütün növlər', place: 'Yer', allPl: 'Bütün yerlər', museum: 'Mənbə', allI: 'Bütün muzeylər', picOnly: 'Yalnız şəkilli', reset: 'Sıfırla', allP: 'Hamısı',
@@ -223,7 +224,7 @@ const T = {
     item: 'Əsər', prev: 'Əvvəlki', next: 'Sonrakı', close: 'Bağla', loading: 'Yüklənir…', date: 'Tarix', artist: 'Müəllif', medium2: 'Növ', place2: 'Yer', held: 'Saxlanılır', inv: 'İnventar №', licence: 'Lisenziya', credit: 'Foto/kredit', mat: 'Material', period: 'Dövr',
     atSource: 'Mənbədə bax', commons: 'Commons səhifəsi', wikidata: 'Wikidata', full: 'Tam ölçüdə', share: 'Linki paylaş', copied: 'Link köçürüldü', undated: 'Tarixsiz', bce: 'e.ə.',
     noImgProtected: 'Bu əsərin şəkli burada göstərilmir: müəllif hüququ qüvvədədir (müəllif 1955-dən sonra vəfat edib və ya əsər sonra yaradılıb). Mənbədə baxın.', noImgLicence: 'Bu əsərin şəkli sərbəst lisenziya ilə verilmir. Mənbədə baxın.', noImgNone: 'Bu qeydin şəkli yoxdur. Mənbədə baxın.', nc: 'Qeyri-kommersiya lisenziyası — şəkil saxlanılmır.' },
-  ru: { doc: 'Искусство Азербайджана · Azad Bilik', title: 'Искусство', gallery: 'Галерея', h1: 'Искусство Азербайджана',
+  ru: { doc: 'Искусство Азербайджана: с древности до наших дней · Azad Bilik', title: 'Искусство', gallery: 'Галерея', h1: 'Искусство Азербайджана',
     lead: 'От наскальных рисунков Гобустана до наших дней: каталог по открытым данным музеев и Викисклада. Изображение показано только для свободно лицензированных работ с истёкшими авторскими правами; для остальных дана ссылка на место хранения.',
     miniatures: 'Миниатюры к поэмам Низами и Физули', maps: 'Литературные карты', atlas: 'Атлас', music: 'Музыка', library: 'Библиотека', timeline: 'Линия времени',
     search: 'Поиск…', medium: 'Вид', allM: 'Все виды', place: 'Место', allPl: 'Все места', museum: 'Источник', allI: 'Все музеи', picOnly: 'Только с изображением', reset: 'Сбросить', allP: 'Все',
@@ -232,7 +233,7 @@ const T = {
     item: 'Произведение', prev: 'Предыдущее', next: 'Следующее', close: 'Закрыть', loading: 'Загрузка…', date: 'Дата', artist: 'Автор', medium2: 'Вид', place2: 'Место', held: 'Хранится', inv: 'Инв. №', licence: 'Лицензия', credit: 'Фото/авторство', mat: 'Материал', period: 'Период',
     atSource: 'В источнике', commons: 'Страница на Викискладе', wikidata: 'Викиданные', full: 'Полный размер', share: 'Поделиться', copied: 'Ссылка скопирована', undated: 'Без даты', bce: 'до н. э.',
     noImgProtected: 'Изображение здесь не показано: действует авторское право (автор умер после 1955 года или работа создана позже). Смотрите у источника.', noImgLicence: 'Изображение не под свободной лицензией. Смотрите у источника.', noImgNone: 'У записи нет изображения. Смотрите у источника.', nc: 'Некоммерческая лицензия — изображение не сохраняется.' },
-  en: { doc: 'Azerbaijani art · Azad Bilik', title: 'Art', gallery: 'Gallery', h1: 'Azerbaijani art',
+  en: { doc: 'Azerbaijani art: from antiquity to today · Azad Bilik', title: 'Art', gallery: 'Gallery', h1: 'Azerbaijani art',
     lead: 'From the rock art of Gobustan to today: a catalogue assembled from museums\' open data and Wikimedia Commons. A picture is shown only for works that are freely licensed and out of copyright; the rest link to where they are held.',
     miniatures: 'Miniatures for Nizami and Fuzuli', maps: 'Literary maps', atlas: 'Atlas', music: 'Music', library: 'Library', timeline: 'Timeline',
     search: 'Search…', medium: 'Kind', allM: 'All kinds', place: 'Place', allPl: 'All places', museum: 'Source', allI: 'All museums', picOnly: 'With picture only', reset: 'Reset', allP: 'All',

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/shared/theme.js"></script>
-<title>Rəssamlar şəbəkəsi · Azad Bilik</title>
+<title>Miniatür rəssamları şəbəkəsi: Nizami və Füzuli · Azad Bilik</title>
 <meta name="description" content="Nizami və Füzulinin miniatürlərini kim kiminlə, kimin üçün və harada çəkib; hansı səhnələr emalatxanadan emalatxanaya gedib. Who painted with whom, for whom and where; which scenes travelled between workshops.">
 <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14100D" media="(prefers-color-scheme: dark)">
@@ -146,7 +146,7 @@ let lang = (() => {
 const plural = (n, one, few, many) => { const r = new Intl.PluralRules('ru').select(n); return r === 'one' ? one : r === 'few' ? few : many; };
 
 const T = {
-  az: { doc: 'Rəssamlar şəbəkəsi · Azad Bilik', title: 'Rəssamlar şəbəkəsi', sub: 'Kim kiminlə, kimin üçün və harada çəkib', maps: 'Xəritələr', gallery: 'Qalereya', workshops: 'Emalatxanalar',
+  az: { doc: 'Miniatür rəssamları şəbəkəsi: Nizami və Füzuli · Azad Bilik', title: 'Rəssamlar şəbəkəsi', sub: 'Kim kiminlə, kimin üçün və harada çəkib', maps: 'Xəritələr', gallery: 'Qalereya', workshops: 'Emalatxanalar',
     lede: (s) => `Nizami və Füzulinin əlyazmalarının ${s.manuscripts} qeydindən yalnız ${s.inGraph}-də rəssamın və ya hami adı bəllidir: onlar bu şəbəkədədir (${s.painters} rəssam). İkinci görünüşdə isə şəhəri bilinən ${s.withCity} miniatürdən hansı səhnələrin bir neçə şəhərdə çəkildiyi göstərilir.`,
     vPeople: 'Rəssamlar və hamilər', vScenes: 'Gəzən səhnələr',
     lPainter: 'Rəssam', lMs: 'Əlyazma', lPlace: 'Şəhər', lDyn: 'Sülalə', lPatron: 'Hami', lScene: 'Səhnə',
@@ -164,7 +164,7 @@ const T = {
 <li><b>Birlikdə işləmə</b> yalnız eyni əlyazmanın qeydindən çıxarılıb; vərəq səviyyəsində atribusiya yoxdur. Rəssam adı qeyd edilməyən əlyazmalar çoxdur, ona görə şəbəkə rəssamların tam şəbəkəsi yox, qeydlərin göstərdiyi hissədir.</li>
 <li><b>Gəzən səhnələr:</b> səhnə kataloqundan (<code>data/tags</code>) və əlyazmanın şəhərindən. ${s.pictures} miniatürdən ${s.withCity}-nin şəhəri bilinir; qalanları göstərilmir. İl əlyazmanın başlanğıc ilidir.</li></ul>`,
     foot: (d) => `Məlumat: qalereya, ${d}. Fayl: <a href="../data/network.json">network.json</a>. Miniatürlər muzeylərin açıq kolleksiyalarındandır. Kataloq CC0.` },
-  ru: { doc: 'Сеть художников · Azad Bilik', title: 'Сеть художников', sub: 'Кто с кем, для кого и где писал', maps: 'Карты', gallery: 'Галерея', workshops: 'Мастерские',
+  ru: { doc: 'Сеть художников миниатюры: Низами и Физули · Azad Bilik', title: 'Сеть художников', sub: 'Кто с кем, для кого и где писал', maps: 'Карты', gallery: 'Галерея', workshops: 'Мастерские',
     lede: (s) => `Из ${s.manuscripts} записей о рукописях Низами и Физули художник или заказчик назван лишь в ${s.inGraph}: они и образуют сеть (${s.painters} ${plural(s.painters, 'художник', 'художника', 'художников')}). Второй вид показывает, какие сцены писали в нескольких городах, по ${s.withCity} миниатюрам с известным городом.`,
     vPeople: 'Художники и заказчики', vScenes: 'Путешествующие сцены',
     lPainter: 'Художник', lMs: 'Рукопись', lPlace: 'Город', lDyn: 'Династия', lPatron: 'Заказчик', lScene: 'Сцена',
@@ -183,7 +183,7 @@ const T = {
 <li><b>Работа вместе</b> выведена только из записи одной рукописи; атрибуции по листам нет. У многих рукописей художник не назван, поэтому сеть показывает не всех художников, а то, что есть в записях.</li>
 <li><b>Путешествующие сцены:</b> из каталога сцен (<code>data/tags</code>) и города рукописи. Город известен у ${s.withCity} из ${s.pictures} миниатюр, остальные не показаны. Год — начало датировки рукописи.</li></ul>`,
     foot: (d) => `Данные: галерея, ${d}. Файл: <a href="../data/network.json">network.json</a>. Миниатюры — из открытых коллекций музеев. Каталог CC0.` },
-  en: { doc: 'Painters’ network · Azad Bilik', title: 'Painters’ network', sub: 'Who painted with whom, for whom and where', maps: 'Maps', gallery: 'Gallery', workshops: 'Workshops',
+  en: { doc: 'Miniature painters: a network · Azad Bilik', title: 'Painters’ network', sub: 'Who painted with whom, for whom and where', maps: 'Maps', gallery: 'Gallery', workshops: 'Workshops',
     lede: (s) => `Of the ${s.manuscripts} catalogue entries for manuscripts of Nizami and Fuzuli, only ${s.inGraph} name a painter or a patron; they make up this network (${s.painters} painters). The second view shows, from the ${s.withCity} miniatures whose city is known, which scenes were painted in several cities.`,
     vPeople: 'Painters and patrons', vScenes: 'Scenes that travelled',
     lPainter: 'Painter', lMs: 'Manuscript', lPlace: 'City', lDyn: 'Dynasty', lPatron: 'Patron', lScene: 'Scene',
