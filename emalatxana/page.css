@@ -110,3 +110,9 @@
     .maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left { bottom: 55svh; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* About this map, at the foot of the panel: one language at a time */
+html:not([lang="az"]) [data-l="az"], html:not([lang="ru"]) [data-l="ru"], html:not([lang="en"]) [data-l="en"] { display: none !important; }
+details.about-map { border-top: 1px solid var(--rule); margin-top: 1rem; }
+details.about-map summary { padding: .7rem 0; font: 500 .8125rem/1.3 var(--sans); cursor: pointer; }
+details.about-map summary:hover { color: var(--accent); }
+details.about-map p { margin: 0 0 .75rem; font: 400 .8125rem/1.55 var(--sans); color: var(--muted); }
