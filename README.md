@@ -27,6 +27,10 @@ Adding pictures: `scripts/export.sh` → `node scripts/build.mjs` → `scripts/m
 
 **[azadbilik.org/qalereya/tarix](https://azadbilik.org/qalereya/tarix/)**: a sourced catalogue of Azerbaijani art from the Gobustan rock engravings to today, with a timeline, filters by kind, place and museum, and a viewer. Data in `data/art/` (`catalogue.json`, `catalogue.csv`, `artists.json`), method, licences, counts and gaps in [`data/art/sources.md`](data/art/sources.md), scripts in `scripts/art/`. A picture is kept only when its licence is free and the work is out of copyright (author died before 1956); every other work is listed with a link to its holder.
 
+## Page scripts
+
+Each page's script is `page.js` beside its `index.html` (and the workshop's style `emalatxana/page.css`); the page loads `page.min.js`. After changing one, run `sh scripts/minify.sh` and commit both.
+
 ## Images and licences
 
 Every picture is free to reuse: the Metropolitan Museum's, the Walters Art Museum's and the Cleveland Museum of Art's are CC0, the Rijksmuseum's and Wikimedia Commons' public domain, the Chester Beatty's CC BY 4.0 (credited beside the picture). So the gallery keeps its own screen-sized copies in `thumbs/` and `large/` and loads nothing from the museums' servers, which can be slow; the original stays at its source, linked from the viewer with its licence.
