@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/shared/theme.js"></script>
+<title>Bütün miniatürlər bir kətanda: 780 şəkil, yaxınlaşdırıla bilən · Azad Bilik</title>
+<meta name="description" content="Nizami və Füzuli əsərlərinə çəkilmiş 780 miniatür bir kətanda: illərə, rəngə və poemalara görə düzülür, istənilən şəklə qədər yaxınlaşdırılır. All 780 miniatures of the gallery on one zoomable canvas, laid out by year, by colour or by poem.">
+<link rel="canonical" href="https://azadbilik.org/qalereya/ketan/">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14100D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Bütün miniatürlər bir kətanda">
+<meta property="og:description" content="780 miniatür bir kətanda: illərə, rəngə və poemalara görə.">
+<meta property="og:image" content="https://azadbilik.org/qalereya/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/shared/core.css">
+<link rel="stylesheet" href="/shared/hub.css">
+<script>
+  (() => { const L = ['az', 'ru', 'en']; let l = new URLSearchParams(location.search).get('lang'); if (!L.includes(l)) { try { l = localStorage.getItem('lang'); } catch {} } if (L.includes(l)) document.documentElement.lang = l; })();
+</script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--paper); color: var(--ink); font: 400 1rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--rule); }
+  a:hover { text-decoration-color: currentColor; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 84rem; margin: 0 auto; padding: 1.25rem var(--gutter, 1.5rem) 0; }
+  .crumb { font-size: .875rem; color: var(--muted); text-decoration: none; }
+  .crumb:hover { color: var(--ink); }
+  h1 { font: 400 clamp(1.625rem, 3.4vw, 2.125rem)/1.12 var(--serif); letter-spacing: -.01em; margin-top: .25rem; text-wrap: balance; }
+  .lede { max-width: 60rem; margin-top: .45rem; font-size: .9375rem; color: var(--muted); text-wrap: pretty; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin: .9rem 0 .8rem; }
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: var(--r-3); padding: 2px; }
+  .seg button { min-height: 1.75rem; padding: 0 .8rem; border-radius: var(--r-2); font-size: var(--t-sm); color: var(--muted); white-space: nowrap; }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .said { flex: 1 1 16rem; min-width: 0; font-size: .875rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stage { position: relative; height: max(22rem, calc(100dvh - 19rem)); background: #14100D; overflow: hidden; }
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -3px; }
+  .stage canvas[data-drag] { cursor: grabbing; }
+  .stage canvas[data-over] { cursor: pointer; }
+  .tools { position: absolute; right: 1rem; bottom: 1rem; display: grid; gap: 1px; border-radius: var(--r-2); overflow: hidden; box-shadow: 0 0 0 1px rgb(241 235 225 / .22); }
+  .tools button { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; background: rgb(30 25 21 / .92); color: #F1EBE1; font: 400 1.25rem/1 var(--sans); }
+  .tools button:hover { background: rgb(58 49 42 / .95); }
+  .tools svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .card { position: absolute; right: 1rem; top: 1rem; width: 19rem; max-height: calc(100% - 2rem); overflow: auto; padding: 1rem 1.1rem 1.1rem; display: grid; gap: .5rem; background: var(--raised); border: 1px solid var(--rule); border-radius: var(--r-3); box-shadow: var(--shadow-2); }
+  .card h2 { font: 400 1.0625rem/1.3 var(--serif); }
+  .card .meta { font-size: .8125rem; color: var(--muted); }
+  .card .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .35rem; font-size: .875rem; }
+  .card .close { min-height: 1.75rem; padding: 0 .7rem; border: 1px solid var(--rule); border-radius: var(--r-2); font-size: var(--t-xs); font-weight: 500; }
+  .card .close:hover { border-color: var(--muted); }
+  .notes { max-width: 44rem; padding: 2.5rem 0 4rem; display: grid; gap: .8rem; font-size: .9375rem; color: var(--muted); }
+  .notes h2 { font: 400 1.375rem var(--serif); color: var(--ink); }
+  @media (max-width: 40rem) {
+    .wrap { padding-top: 1.25rem; }
+    .card { left: .5rem; right: .5rem; top: auto; bottom: .5rem; width: auto; max-height: 45%; padding: .8rem .9rem; }
+    .card h2 { font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .tools { right: .5rem; bottom: auto; top: .5rem; }
+  }
+</style>
+</head>
+<body>
+<header class="hub-header"><!--pre--><a data-pre class="brand" href="/"> Azad Bilik </a><nav data-pre><a href="https://kitabxana.az"><span data-l="az">Kitabxana</span><span data-l="ru">Библиотека</span><span data-l="en">Library</span></a><div class="grp here"><span><span data-l="az">Sənət</span><span data-l="ru">Искусство</span><span data-l="en">Art</span></span><div class="menu"><a href="/qalereya/"><span data-l="az">Qalereya</span><span data-l="ru">Галерея</span><span data-l="en">Gallery</span></a><a href="/qalereya/tarix/"><span data-l="az">İncəsənət tarixi</span><span data-l="ru">История искусства</span><span data-l="en">History of art</span></a><a href="/xalca/"><span data-l="az">Xalçalar</span><span data-l="ru">Ковры</span><span data-l="en">Carpets</span></a></div></div><div class="grp"><span><span data-l="az">Xəritələr</span><span data-l="ru">Карты</span><span data-l="en">Maps</span></span><div class="menu"><a href="/xeriteler/"><span data-l="az">Ədəbi xəritələr</span><span data-l="ru">Литературные карты</span><span data-l="en">Literary maps</span></a><a href="/atlas/"><span data-l="az">Atlas</span><span data-l="ru">Атлас</span><span data-l="en">Atlas</span></a><a href="/gezinti/"><span data-l="az">Gəzinti</span><span data-l="ru">Прогулки</span><span data-l="en">Walks</span></a></div></div><a href="/musiqi/"><span data-l="az">Musiqi</span><span data-l="ru">Музыка</span><span data-l="en">Music</span></a><div class="grp"><span><span data-l="az">Şəbəkələr</span><span data-l="ru">Сети</span><span data-l="en">Networks</span></span><div class="menu"><a href="/sebeke/"><span data-l="az">Şəbəkələr</span><span data-l="ru">Сети</span><span data-l="en">Networks</span></a><a href="/soz/"><span data-l="az">Söz ehtiyatı</span><span data-l="ru">Словарь поэтов</span><span data-l="en">Poets’ vocabulary</span></a><a href="/sexsler/"><span data-l="az">Şəxslər</span><span data-l="ru">Персоналии</span><span data-l="en">People</span></a></div></div><a href="/arxiv/"><span data-l="az">Arxiv</span><span data-l="ru">Архив</span><span data-l="en">Archive</span></a><div class="grp"><span><span data-l="az">Alətlər</span><span data-l="ru">Инструменты</span><span data-l="en">Tools</span></span><div class="menu"><a href="/herfler/"><span data-l="az">Hərfləri qaytar</span><span data-l="ru">Вернуть буквы</span><span data-l="en">Restore letters</span></a><a href="/orfoqrafiya/"><span data-l="az">Orfoqrafiya lüğəti</span><span data-l="ru">Проверка орфографии</span><span data-l="en">Spell-checker</span></a><a href="/bagisla/"><span data-l="az">Mətn bağışla</span><span data-l="ru">Подарить текст</span><span data-l="en">Donate a text</span></a></div></div></nav><span data-pre class="langs"><span>AZ</span><span>RU</span><span>EN</span></span><!--/pre--></header>
+<script src="/shared/header.js"></script>
+
+
+<main>
+  <div class="wrap">
+    <a class="crumb" href="/qalereya/" data-keep-lang data-i18n="crumb">← Qalereya</a>
+    <h1 data-i18n="title">Bütün miniatürlər bir kətanda</h1>
+    <p class="lede" data-i18n="lede"></p>
+    <div class="bar">
+      <div class="seg" role="group" id="views"><!--pre--><span data-pre>İllərə görə</span><span data-pre>Rəngə görə</span><span data-pre>Poemalara görə</span><!--/pre--></div>
+      <p class="said" id="said" aria-live="polite"><!--pre--><span data-pre>Təkər və ya iki barmaq yaxınlaşdırır, sürüşdürmə hərəkət etdirir, klik şəkli açır.</span><!--/pre--></p>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="canvas" tabindex="0" role="application" aria-describedby="said"></canvas>
+    <div class="tools" id="tools">
+      <button type="button" data-zoom="1.6">+</button>
+      <button type="button" data-zoom="0.625">−</button>
+      <button type="button" data-zoom="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button>
+    </div>
+    <aside class="card" id="card" hidden></aside>
+  </div>
+  <div class="wrap"><section class="notes" id="notes"><!--pre--><h2 data-pre>Necə düzülüb</h2><p data-pre>«İllərə görə»: hər sütun iyirmi beş ildir, şəkillər aşağıdan yuxarı yığılır. İl qalereyadakı tarixdir: əlyazmanın köçürüldüyü il, yalnız dövrü məlumdursa onun ortası. Şəkil olmayan iyirmi beş illiklər buraxılıb, ona görə sütunların altındakı illərə baxın.</p><p data-pre>«Rəngə görə»: <a href="/qalereya/reng/">rəng lövhəsindəki</a> düzülüşdür, yalnız burada şəkillər bütövdür. Rəngləri oxşar olanlar yan-yanadır; süjet, məktəb və dövr nəzərə alınmır.</p><p data-pre>«Poemalara görə»: şəkil hansı poemaya çəkilibsə, o qrupdadır; qrupun içində şəkillər illərə görə gedir. Poeması göstərilməyən və ya bu siyahıda olmayan şəkillər axırıncı qrupdadır.</p><p data-pre>Uzaqdan bütün şəkillər bir kiçik vərəqdən çəkilir. Yaxınlaşdıqca hər şəklin qalereyadakı surəti, daha da yaxınlaşdıqca böyük surəti yüklənir (uzun tərəfi 1400 pikselə qədər), ona görə şəkil bir anlıq bulanıq görünə bilər.</p><!--/pre--></section></div>
+</main>
+
+<script src="page.min.js" data-own></script>
+</body>
+</html>
