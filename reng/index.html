@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/shared/theme.js"></script>
+<title>Miniatürlər rənginə görə: 780 şəkil bir lövhədə · Azad Bilik</title>
+<meta name="description" content="Nizami və Füzuli əsərlərinə çəkilmiş 780 miniatür rənglərinin oxşarlığına görə bir lövhədə düzülüb: lacivərd, qırmızı, qızılı, yaşıl. Hər şəklin beş əsas rəngi. 780 miniatures painted for the poems of Nizami and Fuzuli, laid out by the likeness of their colours, each with its five main colours.">
+<link rel="canonical" href="https://azadbilik.org/qalereya/reng/">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14100D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Miniatürlər rənginə görə">
+<meta property="og:description" content="780 miniatür rənglərinin oxşarlığına görə bir lövhədə.">
+<meta property="og:image" content="https://azadbilik.org/qalereya/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/shared/core.css">
+<link rel="stylesheet" href="/shared/hub.css">
+<script>
+  (() => { const L = ['az', 'ru', 'en']; let l = new URLSearchParams(location.search).get('lang'); if (!L.includes(l)) { try { l = localStorage.getItem('lang'); } catch {} } if (L.includes(l)) document.documentElement.lang = l; })();
+</script>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--paper); color: var(--ink); font: 400 1rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--rule); }
+  a:hover { text-decoration-color: currentColor; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  [hidden] { display: none !important; }
+  ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .wrap { max-width: 84rem; margin: 0 auto; padding: 2.5rem var(--gutter, 1.5rem) 4rem; }
+  .crumb { font-size: .875rem; color: var(--muted); text-decoration: none; }
+  .crumb:hover { color: var(--ink); }
+  h1 { font: 400 clamp(2rem, 5vw, 3rem)/1.08 var(--serif); letter-spacing: -.01em; margin-top: .5rem; text-wrap: balance; }
+  .lede { max-width: 44rem; margin-top: .9rem; font-size: 1.0625rem; color: var(--muted); text-wrap: pretty; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.75rem; }
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: var(--r-3); padding: 2px; }
+  .seg button { min-height: 1.75rem; padding: 0 .8rem; border-radius: var(--r-2); font-size: var(--t-sm); color: var(--muted); white-space: nowrap; }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .chips button { display: inline-flex; align-items: center; gap: .45rem; min-height: 1.875rem; padding: 0 .75rem; border: 1px solid var(--rule); border-radius: var(--r-pill); font-size: var(--t-sm); color: var(--muted); white-space: nowrap; transition: color var(--fast), border-color var(--fast), background var(--fast); }
+  .chips button:hover { color: var(--ink); border-color: var(--muted); }
+  .chips button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+  .chips i { width: .7rem; height: .7rem; border-radius: 50%; box-shadow: 0 0 0 1px rgb(128 128 128 / .45); }
+  .said { min-height: 1.5rem; margin-top: .75rem; font-size: .875rem; color: var(--muted); }
+  .stage { margin-top: .75rem; }
+  .wall { display: grid; grid-template-columns: repeat(var(--cols, 39), 1fr); aspect-ratio: 39 / 20; background: #14100D; }
+  .wall button { aspect-ratio: 1; background-image: url(mosaic.webp); background-size: calc(var(--sheet-cols) * 100%) calc(var(--sheet-rows) * 100%); background-position: var(--x) var(--y); border-radius: 0; transition: opacity .2s; }
+  .wall button:hover, .wall button:focus-visible, .wall button[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: -2px; box-shadow: inset 0 0 0 3.5px rgb(20 16 13 / .85); position: relative; z-index: 1; }
+  .wall[data-dim] button:not([data-in]) { opacity: .12; }
+  .wall[data-v="time"] { display: block; aspect-ratio: auto; background: none; }
+  .band { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 1rem; padding: .5rem 0; border-top: 1px solid var(--rule); }
+  .band h3 { font: 500 var(--t-sm)/1.3 var(--sans); font-variant-numeric: tabular-nums; padding-top: .15rem; }
+  .band h3 small { display: block; font-weight: 400; font-size: var(--t-xs); color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(var(--cols), 1fr); align-content: start; }
+  .wall[data-v="time"][data-dim] button:not([data-in]) { opacity: 1; filter: brightness(.22) saturate(.5); }
+  .card { position: fixed; z-index: 5; right: 1.25rem; bottom: 1.25rem; width: 19rem; max-height: calc(100dvh - 2.5rem); overflow: auto; background: var(--raised); border: 1px solid var(--rule); border-radius: var(--r-3); box-shadow: var(--shadow-2); }
+  .card[data-idle] { display: none; }
+  .card .idle { padding: 1.1rem 1.1rem 1.2rem; font-size: .875rem; color: var(--muted); }
+  .card img { display: block; width: 100%; height: auto; max-height: min(38dvh, 20rem); object-fit: contain; background: var(--frame); }
+  .card .in { padding: 1rem 1.1rem 1.1rem; display: grid; gap: .5rem; }
+  .card h2 { font: 400 1.0625rem/1.3 var(--serif); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .close { min-height: 1.75rem; padding: 0 .7rem; border: 1px solid var(--rule); border-radius: var(--r-2); background: var(--raised); font-size: var(--t-xs); font-weight: 500; }
+  .card .close:hover { border-color: var(--muted); }
+  .card .meta { font-size: .8125rem; color: var(--muted); }
+  .pal { list-style: none; padding: 0; margin-top: .35rem; display: grid; gap: 3px; }
+  .pal li { display: grid; grid-template-columns: minmax(0, 1fr) auto 2.5rem; align-items: center; gap: .6rem; font: 400 .75rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+  .pal i { display: block; height: 1.375rem; width: max(1.375rem, calc(var(--s) * 100%)); border-radius: var(--r-1); background: var(--c); box-shadow: inset 0 0 0 1px rgb(128 128 128 / .28); }
+  .pal code { font: inherit; letter-spacing: .04em; color: var(--muted); }
+  .pal b { font-weight: 500; text-align: right; }
+  .card .fam { font-size: .8125rem; color: var(--muted); }
+  .card .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .35rem; font-size: .875rem; }
+  .notes { margin-top: 3rem; max-width: 44rem; display: grid; gap: .8rem; font-size: .9375rem; color: var(--muted); }
+  .notes h2 { font: 400 1.375rem var(--serif); color: var(--ink); }
+  @media (min-width: 64rem) {
+    .stage { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.25rem; align-items: start; }
+    .card, .card[data-idle] { display: block; position: sticky; top: 1rem; right: auto; bottom: auto; width: auto; max-height: calc(100dvh - 2rem); box-shadow: none; }
+  }
+  @media (max-width: 40rem) {
+    .wrap { padding-top: 1.5rem; }
+    .wall { aspect-ratio: 12 / 65; }
+    .band { grid-template-columns: 1fr; gap: .35rem; }
+    .band h3 small { display: inline; margin-left: .5rem; }
+    .card { left: .5rem; right: .5rem; bottom: .5rem; width: auto; display: grid; grid-template-columns: 6.5rem 1fr; }
+    .card img { max-height: none; height: 100%; object-fit: cover; }
+    .card .in { padding: .75rem .85rem .8rem; gap: .3rem; }
+    .card h2 { font-size: 1rem; -webkit-line-clamp: 2; }
+    .pal i { height: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wall button { transition: none; } }
+</style>
+</head>
+<body>
+<header class="hub-header"><!--pre--><a data-pre class="brand" href="/"> Azad Bilik </a><nav data-pre><a href="https://kitabxana.az"><span data-l="az">Kitabxana</span><span data-l="ru">Библиотека</span><span data-l="en">Library</span></a><div class="grp here"><span><span data-l="az">Sənət</span><span data-l="ru">Искусство</span><span data-l="en">Art</span></span><div class="menu"><a href="/qalereya/"><span data-l="az">Qalereya</span><span data-l="ru">Галерея</span><span data-l="en">Gallery</span></a><a href="/qalereya/tarix/"><span data-l="az">İncəsənət tarixi</span><span data-l="ru">История искусства</span><span data-l="en">History of art</span></a><a href="/xalca/"><span data-l="az">Xalçalar</span><span data-l="ru">Ковры</span><span data-l="en">Carpets</span></a></div></div><div class="grp"><span><span data-l="az">Xəritələr</span><span data-l="ru">Карты</span><span data-l="en">Maps</span></span><div class="menu"><a href="/xeriteler/"><span data-l="az">Ədəbi xəritələr</span><span data-l="ru">Литературные карты</span><span data-l="en">Literary maps</span></a><a href="/atlas/"><span data-l="az">Atlas</span><span data-l="ru">Атлас</span><span data-l="en">Atlas</span></a><a href="/gezinti/"><span data-l="az">Gəzinti</span><span data-l="ru">Прогулки</span><span data-l="en">Walks</span></a></div></div><a href="/musiqi/"><span data-l="az">Musiqi</span><span data-l="ru">Музыка</span><span data-l="en">Music</span></a><div class="grp"><span><span data-l="az">Şəbəkələr</span><span data-l="ru">Сети</span><span data-l="en">Networks</span></span><div class="menu"><a href="/sebeke/"><span data-l="az">Şəbəkələr</span><span data-l="ru">Сети</span><span data-l="en">Networks</span></a><a href="/soz/"><span data-l="az">Söz ehtiyatı</span><span data-l="ru">Словарь поэтов</span><span data-l="en">Poets’ vocabulary</span></a><a href="/sexsler/"><span data-l="az">Şəxslər</span><span data-l="ru">Персоналии</span><span data-l="en">People</span></a></div></div><a href="/arxiv/"><span data-l="az">Arxiv</span><span data-l="ru">Архив</span><span data-l="en">Archive</span></a><div class="grp"><span><span data-l="az">Alətlər</span><span data-l="ru">Инструменты</span><span data-l="en">Tools</span></span><div class="menu"><a href="/herfler/"><span data-l="az">Hərfləri qaytar</span><span data-l="ru">Вернуть буквы</span><span data-l="en">Restore letters</span></a><a href="/orfoqrafiya/"><span data-l="az">Orfoqrafiya lüğəti</span><span data-l="ru">Проверка орфографии</span><span data-l="en">Spell-checker</span></a><a href="/bagisla/"><span data-l="az">Mətn bağışla</span><span data-l="ru">Подарить текст</span><span data-l="en">Donate a text</span></a></div></div></nav><span data-pre class="langs"><span>AZ</span><span>RU</span><span>EN</span></span><!--/pre--></header>
+<script src="/shared/header.js"></script>
+
+<main class="wrap">
+  <a class="crumb" href="/qalereya/" data-keep-lang data-i18n="crumb">← Qalereya</a>
+  <h1 data-i18n="title">Miniatürlər rənginə görə</h1>
+  <p class="lede" data-i18n="lede"></p>
+  <div class="bar">
+    <div class="seg" role="group" id="views"><!--pre--><span data-pre>Rəngə görə</span><span data-pre>İllərə görə</span><!--/pre--></div>
+    <div class="chips" role="group" id="chips"><!--pre--><span data-pre>Hamısı</span><span data-pre>Lacivərd və göy</span><span data-pre>Qırmızı</span><span data-pre>Qızılı və oxra</span><span data-pre>Yaşıl</span><span data-pre>Çəhrayı və bənövşəyi</span><span data-pre>Tünd</span><!--/pre--></div>
+  </div>
+  <p class="said" id="said" aria-live="polite"><!--pre--><span data-pre>Hər kvadrat bir şəklin ortasıdır.</span><!--/pre--></p>
+  <div class="stage">
+    <div class="wall" id="wall"></div>
+    <aside class="card" id="card" data-idle></aside>
+  </div>
+  <section class="notes" id="notes"><!--pre--><h2 data-pre>Necə düzülüb</h2><p data-pre>Hər şəkil kiçildilib (kənarlarından 5% kəsilməklə) və rəngləri insan gözünün fərqləndirdiyi kimi ölçən CIELAB fəzasında sayılıb. Rəng bölgüsü oxşar olan şəkillər bir-birinə yaxın qoyulub (UMAP), sonra hər biri tordakı ən yaxın boş xanaya keçib.</p><p data-pre>Yaxınlıq yalnız rəngə görədir: süjet, məktəb və ya dövr nəzərə alınmır. Ona görə eyni əlyazmanın səhifələri çox vaxt bir yerdədir, amma bir-birinə aidiyyəti olmayan şəkillər də qonşu ola bilər.</p><p data-pre>Rəng şəklin özü qədər onun fotosundan da asılıdır. Bir çox şəkil bütöv səhifədir. Müqayisədə açıq rəngli boş kağız nəzərə alınmır, amma tünd kağız və mətn sayılır, ona görə lövhənin böyük hissəsi kağız rəngindədir. Muzeylər də müxtəlif işıqda çəkir.</p><p data-pre>Beş əsas rəng şəklin piksellərini beş qrupa bölməklə tapılıb (k-means) və qrupun orta rəngidir: rəssamın boyası yox, ekrandakı orta ton. Rəng ailələri (göy, qırmızı və s.) çalar, doyğunluq və açıqlığa görə sadə sərhədlərlə ayrılıb; «qızılı və oxra»ya kağızın özü də düşür.</p><p data-pre>«İllərə görə» düzülüşdə il qalereyadakı tarixdir: əlyazmanın köçürüldüyü il, yalnız dövrü məlumdursa onun ortası. Rəng seçəndə hər sıranın yanında həmin illərdən neçə şəklin işıqlı olduğu yazılır.</p><!--/pre--></section>
+</main>
+
+<script src="page.min.js" data-own></script>
+</body>
+</html>
