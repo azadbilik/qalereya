@@ -47,36 +47,71 @@ const T = {
 };
 const t = (k) => T[lang][k];
 let data = null, fam = FAMILIES.some(([id]) => id === params.get('c')) ? params.get('c') : null, pinned = null, shownId = null, view = params.get('v') === 'time' ? 'time' : 'colour';
+let slides = [];   // the tiles' running moves
 const SPAN = 25;   // years in one row of the «by year» view
 const narrow = matchMedia('(max-width: 40rem)');
 const wall = document.getElementById('wall'), card = document.getElementById('card');
 
+const litIds = () => (fam ? new Set([...data.items].sort((p, q) => q.fam[fam] - p.fam[fam]).slice(0, TOP).map((o) => o.id)) : null);
+// a row of the «by year» view: the colour wall's order, column by column; with a colour chosen, its lit pictures first
+const rowOrder = (list, lit) => { const sc = data.wide[0]; return [...list].sort((p, q) => (lit ? lit.has(q.id) - lit.has(p.id) || (lit.has(p.id) ? q.fam[fam] - p.fam[fam] : 0) : 0) || p.a % sc - q.a % sc || p.a - q.a); };
+const rowCount = (list, lit) => (lit ? t('of')(list.filter((o) => lit.has(o.id)).length, list.length) : list.length);
+function tabStop() {   // one stop for Tab; the arrows move inside
+  wall.querySelectorAll('[tabindex="0"]').forEach((b) => { b.tabIndex = -1; });
+  (wall.querySelector('[aria-pressed="true"]') ?? wall.querySelector('[data-k="0"]') ?? wall.querySelector('button'))?.setAttribute('tabindex', '0');
+}
+
 function build() {
   if (!data) return;
   const [sc, sr] = data.wide, wide = !narrow.matches;
-  const lit = fam ? new Set([...data.items].sort((p, q) => q.fam[fam] - p.fam[fam]).slice(0, TOP).map((o) => o.id)) : null;
+  const lit = litIds();
   const tile = (o, k, area) => `<button type="button" data-id="${esc(o.id)}" data-k="${k}"${lit?.has(o.id) ? ' data-in' : ''} aria-pressed="${o.id === pinned}" tabindex="-1" aria-label="${esc(o.title)}" style="${area}--x:${(o.a % sc / (sc - 1) * 100).toFixed(3)}%;--y:${(Math.floor(o.a / sc) / (sr - 1) * 100).toFixed(3)}%"></button>`;
   wall.style.setProperty('--sheet-cols', sc); wall.style.setProperty('--sheet-rows', sr);
   wall.dataset.v = view;
   if (fam) wall.dataset.dim = ''; else delete wall.dataset.dim;
   if (view === 'time') {
-    // a row for every SPAN years; inside it the pictures keep the colour wall's order, column by column
-    // with a colour chosen, its lit pictures come first in each row, so the rows read as bars
+    // a row for every SPAN years; with a colour chosen, its lit pictures come first, so the rows read as bars
     const cols = wide ? 34 : 12, bands = new Map();
     for (const o of data.items) { const b = o.y == null ? null : Math.floor(o.y / SPAN) * SPAN; if (!bands.has(b)) bands.set(b, []); bands.get(b).push(o); }
     let k = 0;
     wall.style.setProperty('--cols', cols);
     wall.innerHTML = [...bands].sort(([p], [q]) => (p == null) - (q == null) || p - q).map(([b, list]) => {
-      const n = lit ? list.filter((o) => lit.has(o.id)).length : 0;
-      return `<section class="band"><h3>${b == null ? t('undated') : `${b}–${b + SPAN - 1}`}<small>${lit ? t('of')(n, list.length) : list.length}</small></h3><div class="tiles">${
-        list.sort((p, q) => (lit ? lit.has(q.id) - lit.has(p.id) || (lit.has(p.id) ? q.fam[fam] - p.fam[fam] : 0) : 0) || p.a % sc - q.a % sc || p.a - q.a).map((o) => tile(o, k++, '')).join('')}</div></section>`;
+      return `<section class="band"><h3>${b == null ? t('undated') : `${b}–${b + SPAN - 1}`}<small>${rowCount(list, lit)}</small></h3><div class="tiles">${
+        rowOrder(list, lit).map((o) => tile(o, k++, '')).join('')}</div></section>`;
     }).join('');
   } else {
     const [cols] = wide ? data.wide : data.narrow, key = wide ? 'a' : 'b';
     wall.style.setProperty('--cols', cols);
     wall.innerHTML = [...data.items].sort((p, q) => p[key] - q[key]).map((o) => tile(o, o[key], `grid-area:${Math.floor(o[key] / cols) + 1}/${o[key] % cols + 1};`)).join('');
   }
-  (wall.querySelector('[aria-pressed="true"]') ?? wall.querySelector('button'))?.setAttribute('tabindex', '0');   // one stop for Tab; the arrows move inside
+  tabStop();
+}
+// Another colour chosen: the tiles stay, so they fade (CSS), and in the «by year» view slide to their new places.
+// The places change through CSS order: moving the elements themselves would cut the fade short.
+function relight() {
+  if (!data) return;
+  const lit = litIds(), tiles = [...wall.querySelectorAll('[data-id]')];
+  const slide = view === 'time' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const from = slide ? tiles.map((b) => b.getBoundingClientRect()) : null;
+  if (fam) wall.dataset.dim = ''; else delete wall.dataset.dim;
+  for (const b of tiles) b.toggleAttribute('data-in', !!lit?.has(b.dataset.id));
+  if (view === 'time') {
+    const byId = new Map(data.items.map((o) => [o.id, o]));
+    let k = 0;
+    for (const band of wall.querySelectorAll('.band')) {
+      const els = new Map([...band.querySelectorAll('[data-id]')].map((b) => [b.dataset.id, b])), list = [...els.keys()].map((id) => byId.get(id));
+      band.querySelector('small').textContent = rowCount(list, lit);
+      rowOrder(list, lit).forEach((o, n) => { const b = els.get(o.id); b.style.order = n; b.dataset.k = k++; });
+    }
+  }
+  tabStop();
+  if (!slide) return;
+  slides.forEach((a) => a.cancel());   // one still running has given its place to «from»
+  const to = tiles.map((b) => b.getBoundingClientRect());
+  slides = tiles.flatMap((b, n) => {
+    const x = from[n].left - to[n].left, y = from[n].top - to[n].top;
+    return x || y ? [b.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2, .7, .2, 1)' })] : [];
+  });
 }
 function chips() {
   document.getElementById('chips').innerHTML = `<button type="button" data-c="" aria-pressed="${!fam}">${t('all')}</button>` +
@@ -116,7 +151,7 @@ document.getElementById('chips').onclick = (e) => {
   fam = b.dataset.c || null;
   const q = new URLSearchParams(location.search); if (fam) q.set('c', fam); else q.delete('c');
   history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
-  chips(); build(); if (shownId) show(shownId);
+  chips(); relight(); if (shownId) show(shownId);
 };
 narrow.addEventListener('change', build);
 document.getElementById('views').onclick = (e) => {
