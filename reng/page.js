@@ -86,13 +86,24 @@ function build() {
   }
   tabStop();
 }
+// Where the tiles are now (id → box), for glide(); null when they are not to move. Taken before chips(), whose line of text can wrap and push the wall
+const places = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? null : new Map([...wall.querySelectorAll('[data-id]')].map((b) => [b.dataset.id, b.getBoundingClientRect()])));
+// The tiles slide to where they now belong from where they were, growing or shrinking on the way
+function glide(from, duration) {
+  if (!from) return;
+  slides.forEach((a) => a.cancel());   // one still running has given its place to «from»
+  const moves = [...wall.querySelectorAll('[data-id]')].map((b) => [b, from.get(b.dataset.id), b.getBoundingClientRect()]);
+  slides = moves.flatMap(([b, p, q]) => {
+    if (!p) return [];
+    const x = p.left - q.left, y = p.top - q.top, z = p.width / q.width;
+    return x || y || Math.abs(z - 1) > .001 ? [b.animate([{ transformOrigin: '0 0', transform: `translate(${x}px, ${y}px) scale(${z})` }, { transformOrigin: '0 0', transform: 'none' }], { duration, easing: 'cubic-bezier(.2, .7, .2, 1)' })] : [];
+  });
+}
 // Another colour chosen: the tiles stay, so they fade (CSS), and in the «by year» view slide to their new places.
 // The places change through CSS order: moving the elements themselves would cut the fade short.
-function relight() {
+function relight(from) {
   if (!data) return;
   const lit = litIds(), tiles = [...wall.querySelectorAll('[data-id]')];
-  const slide = view === 'time' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const from = slide ? tiles.map((b) => b.getBoundingClientRect()) : null;
   if (fam) wall.dataset.dim = ''; else delete wall.dataset.dim;
   for (const b of tiles) b.toggleAttribute('data-in', !!lit?.has(b.dataset.id));
   if (view === 'time') {
@@ -105,13 +116,13 @@ function relight() {
     }
   }
   tabStop();
-  if (!slide) return;
-  slides.forEach((a) => a.cancel());   // one still running has given its place to «from»
-  const to = tiles.map((b) => b.getBoundingClientRect());
-  slides = tiles.flatMap((b, n) => {
-    const x = from[n].left - to[n].left, y = from[n].top - to[n].top;
-    return x || y ? [b.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2, .7, .2, 1)' })] : [];
-  });
+  glide(from, 450);
+}
+// The other view chosen: the wall is laid out anew and each picture slides over from its old place
+function switchView(from) {
+  build();
+  if (from) wall.querySelectorAll('.band h3').forEach((h) => h.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700 }));
+  glide(from, 700);
 }
 function chips() {
   document.getElementById('chips').innerHTML = `<button type="button" data-c="" aria-pressed="${!fam}">${t('all')}</button>` +
@@ -151,7 +162,8 @@ document.getElementById('chips').onclick = (e) => {
   fam = b.dataset.c || null;
   const q = new URLSearchParams(location.search); if (fam) q.set('c', fam); else q.delete('c');
   history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
-  chips(); relight(); if (shownId) show(shownId);
+  const from = view === 'time' ? places() : null;
+  chips(); relight(from); if (shownId) show(shownId);
 };
 narrow.addEventListener('change', build);
 document.getElementById('views').onclick = (e) => {
@@ -159,7 +171,8 @@ document.getElementById('views').onclick = (e) => {
   view = b.dataset.v;
   const q = new URLSearchParams(location.search); if (view === 'time') q.set('v', 'time'); else q.delete('v');
   history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
-  chips(); build();
+  const from = places();
+  chips(); switchView(from);
 };
 // Arrow keys walk the wall: one tile is in the Tab order at a time
 wall.addEventListener('keydown', (e) => {

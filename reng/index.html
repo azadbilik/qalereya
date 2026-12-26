@@ -57,7 +57,7 @@
   .band h3 small { display: block; font-weight: 400; font-size: var(--t-xs); color: var(--muted); }
   .tiles { display: grid; grid-template-columns: repeat(var(--cols), 1fr); align-content: start; }
   .wall[data-v="time"][data-dim] button:not([data-in]) { opacity: 1; filter: brightness(.22) saturate(.5); }
-  .wall[data-v="time"] button[data-in] { position: relative; z-index: 1; }
+  .wall button[data-in] { position: relative; z-index: 1; }
   .card { position: fixed; z-index: 5; right: 1.25rem; bottom: 1.25rem; width: 19rem; max-height: calc(100dvh - 2.5rem); overflow: auto; background: var(--raised); border: 1px solid var(--rule); border-radius: var(--r-3); box-shadow: var(--shadow-2); }
   .card[data-idle] { display: none; }
   .card .idle { padding: 1.1rem 1.1rem 1.2rem; font-size: .875rem; color: var(--muted); }
