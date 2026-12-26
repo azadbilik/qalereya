@@ -3,7 +3,8 @@ let dark = window.abTheme ? abTheme.dark() : matchMedia('(prefers-color-scheme: 
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
-const centuryOf = (y) => Math.floor((y - 1) / 100) + 1;
+// The century of a year, or of a span by its middle (1500–1600 is the 16th, not the 15th)
+const centuryOf = (a, b = a) => Math.floor(((a + b) / 2 - 1) / 100) + 1;
 // One language at a time: ?lang=, else the visitor's last choice on azadbilik.org, else Azerbaijani
 const LANGS = ['az', 'ru', 'en'];
 let lang = (() => {
@@ -94,7 +95,7 @@ map.on('load', async () => {
   // A workshop needs a city and a date; prints, carpets and later collectors' albums are left out
   manuscripts = cat.manuscripts
     .filter((m) => m.lat != null && m.yearStart && (!m.kind || m.kind === 'lithograph') && count.get(m.id))
-    .map((m) => ({ ...m, n: count.get(m.id), century: centuryOf(m.yearStart) }));
+    .map((m) => ({ ...m, n: count.get(m.id), century: centuryOf(m.yearStart, m.yearEnd ?? m.yearStart) }));
   map.addSource('places', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   map.addLayer({ id: 'places', type: 'circle', source: 'places', paint: {
     'circle-radius': ['interpolate', ['linear'], ['sqrt', ['get', 'n']], 1, 5, 6, 14, 12, 28],

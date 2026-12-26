@@ -2023,7 +2023,7 @@
    "sources": [
     "https://thedigitalwalters.org/Data/WaltersManuscripts/html/W608/description.html"
    ],
-   "note": "Most of the 30 illustrations are 19th-century Qajar.",
+   "note": "Text copied in 1563. Walters: seven miniatures (fols. 72b, 174a, 174b, 178b, 208a, 208b, 213a) date to the 19th century (Qajar); 22 keep a 16th-century composition with parts repainted in the 19th century; three pavilion scenes (193b, 195b, 204b) carry no note.",
    "itemCount": 32
   },
   {
@@ -3706,5 +3706,15 @@
   "commons-99237721": "freer-f1931-29",
   "commons-156514564": "bl-add-25900-1442",
   "commons-155524297": "tsm-h1510"
+ },
+ "dates": {
+  "walters-W608-72b": {"yearStart": 1800, "yearEnd": 1899, "date": "13th century AH / 19th CE"},
+  "walters-W608-174a": {"yearStart": 1800, "yearEnd": 1899, "date": "13th century AH / 19th CE"},
+  "walters-W608-174b": {"yearStart": 1800, "yearEnd": 1899, "date": "13th century AH / 19th CE"},
+  "walters-W608-178b": {"yearStart": 1800, "yearEnd": 1899, "date": "13th century AH / 19th CE"},
+  "walters-W608-208a": {"yearStart": 1800, "yearEnd": 1899, "date": "13th century AH / 19th CE"},
+  "walters-W608-208b": {"yearStart": 1800, "yearEnd": 1899, "date": "13th century AH / 19th CE"},
+  "walters-W608-213a": {"yearStart": 1800, "yearEnd": 1899, "date": "13th century AH / 19th CE"},
+  "commons-97417566": {"yearStart": 1767, "yearEnd": 1768}
  }
 }

@@ -18,6 +18,12 @@ const dims = await read('dims.json').catch(() => ({}));
 const catalogue = await read('manuscripts.json').catch(() => ({ manuscripts: [], items: {} }));
 const msById = new Map(catalogue.manuscripts.map((m) => [m.id, m]));
 // A page its museum left undated takes its manuscript's date from the catalogue (BL Or. 405: 1664)
+// A page painted at another time than its manuscript was copied takes its own date from the
+// catalogue's "dates" (Walters W.608: text of 1563, seven miniatures painted new in the 19th century)
+for (const x of artworks) {
+  const d = catalogue.dates?.[x.id];
+  if (d) { x.yearStart = d.yearStart; x.yearEnd = d.yearEnd ?? d.yearStart; if (d.date) x.date = d.date; }
+}
 for (const x of artworks) {
   const m = msById.get(catalogue.items[x.id]);
   if (x.yearStart == null && x.yearEnd == null && m?.yearStart) { x.yearStart = m.yearStart; x.yearEnd = m.yearEnd ?? m.yearStart; }
@@ -96,15 +102,18 @@ const names = (table, en) => en ? { az: table[en]?.[0] ?? en, ru: table[en]?.[1]
 const unnamed = (table, xs) => [...new Set(xs.filter((x) => x && !table[x]))];
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
 // A short Common-era date: "1481", "1539–1543", or "XVI əsr" for a whole-century estimate
+// The century of a year, or of a span by its middle: 1500–1599 and 1501–1600 are both the 16th
+// (taken from the first year alone, 1500–1599 came out as the 15th)
+const centOf = (a, b = a) => Math.floor(((a + b) / 2 - 1) / 100) + 1;
 const when = (x) => {
   const [a, b] = [x.yearStart, x.yearEnd ?? x.yearStart];
   if (!a) return null;
-  if (b - a >= 90) return `${ROMAN[Math.floor((a - 1) / 100) + 1]} əsr`;
+  if (b - a >= 90) return `${ROMAN[centOf(a, b)]} əsr`;
   return a === b ? String(a) : `${a}–${b}`;
 };
 const century = (x) => {
   const y = x.yearStart ?? x.yearEnd;
-  return y ? Math.floor((y - 1) / 100) + 1 : null;
+  return y ? centOf(y, x.yearEnd ?? y) : null;
 };
 
 const items = artworks.map((x) => ({
@@ -115,7 +124,7 @@ const items = artworks.map((x) => ({
   year: x.yearStart ?? x.yearEnd ?? null,
   when: when(x),
   // A whole-century estimate, which the page words in the reader's language
-  wc: x.yearStart && (x.yearEnd ?? x.yearStart) - x.yearStart >= 90 ? Math.floor((x.yearStart - 1) / 100) + 1 : undefined,
+  wc: x.yearStart && (x.yearEnd ?? x.yearStart) - x.yearStart >= 90 ? centOf(x.yearStart, x.yearEnd) : undefined,
   artists: x.artists,
   medium: x.medium,
   manuscript: (() => { const m = msById.get(catalogue.items[x.id]); return m && !m.single && !m.kind ? m.label : manuscript(x); })(),
