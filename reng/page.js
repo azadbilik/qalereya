@@ -120,6 +120,9 @@ function relight(from) {
 }
 // The other view chosen: the wall is laid out anew and each picture slides over from its old place
 function switchView(from) {
+  // the dark ground fades with them: out at the colour wall's own height, not that of the longer year view
+  if (view === 'time') { if (wall.dataset.v !== 'time') wall.style.setProperty('--back', `${wall.offsetHeight}px`); } else wall.style.removeProperty('--back');
+  wall.dataset.switched = '';
   build();
   if (from) wall.querySelectorAll('.band h3').forEach((h) => h.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700 }));
   glide(from, 700);
