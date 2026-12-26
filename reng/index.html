@@ -54,21 +54,18 @@
   .wall button:hover, .wall button:focus-visible, .wall button[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: -2px; position: relative; z-index: 1; }
   .wall button:hover::after, .wall button:focus-visible::after, .wall button[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3.5px rgb(20 16 13 / .85); }
   .wall[data-cut] button { background-image: none; }
-  .wall button canvas { display: block; width: 100%; height: 100%; }
-  .wall .fly { position: absolute; left: 0; z-index: 2; pointer-events: none; visibility: visible; }
-  .wall[data-moving] { visibility: hidden; }
-  .wall[data-moving]::before, .wall[data-moving] .band { visibility: visible; }
-  .wall[data-moving] .tiles { visibility: hidden; }
+  .wall .still { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+  .wall .fly { position: absolute; left: 0; z-index: 2; pointer-events: none; }
+  .wall[data-moving] .still { visibility: hidden; }
+  .wall[data-moving] button { outline: none; }
+  .wall[data-moving] button::after { content: none; }
   .wall[data-dim]:not([data-cut]) button:not([data-in]) { opacity: .12; }
-  .wall[data-dim] button:not([data-in]) { background-color: #14100D; }
-  .wall[data-dim] button:not([data-in]) canvas { opacity: .12; }
   .wall[data-v="time"] { display: block; aspect-ratio: auto; }
   .wall[data-v="time"]::before { opacity: 0; }
   .band { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 1rem; padding: .5rem 0; border-top: 1px solid var(--rule); }
   .band h3 { font: 500 var(--t-sm)/1.3 var(--sans); font-variant-numeric: tabular-nums; padding-top: .15rem; }
   .band h3 small { display: block; font-weight: 400; font-size: var(--t-xs); color: var(--muted); }
   .tiles { display: grid; grid-template-columns: repeat(var(--cols), 1fr); align-content: start; }
-  .wall[data-v="time"][data-dim] button:not([data-in]) canvas { opacity: .22; }
   .wall button[data-in] { position: relative; z-index: 1; }
   .card { position: fixed; z-index: 5; right: 1.25rem; bottom: 1.25rem; width: 19rem; max-height: calc(100dvh - 2.5rem); overflow: auto; background: var(--raised); border: 1px solid var(--rule); border-radius: var(--r-3); box-shadow: var(--shadow-2); }
   .card[data-idle] { display: none; }

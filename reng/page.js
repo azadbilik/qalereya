@@ -47,8 +47,8 @@ const T = {
 };
 const t = (k) => T[lang][k];
 let data = null, fam = FAMILIES.some(([id]) => id === params.get('c')) ? params.get('c') : null, pinned = null, shownId = null, view = params.get('v') === 'time' ? 'time' : 'colour';
-let pics = null;   // id → the tile's own small canvas, once the mosaic is cut
 let sheet = null;   // the mosaic as a canvas
+const still = Object.assign(document.createElement('canvas'), { className: 'still' });   // the wall at rest: see paint()
 let flight = null;   // the wall's running move: see fly()
 const SPAN = 25;   // years in one row of the «by year» view
 const narrow = matchMedia('(max-width: 40rem)');
@@ -87,51 +87,62 @@ function build() {
     wall.style.setProperty('--cols', cols);
     wall.innerHTML = [...data.items].sort((p, q) => p[key] - q[key]).map((o) => tile(o, o[key], `grid-area:${Math.floor(o[key] / cols) + 1}/${o[key] % cols + 1};`)).join('');
   }
-  dress();
+  if (sheet) wall.append(still);
   tabStop();
 }
-// Each tile gets its own small picture, cut once from the mosaic: Safari scales the whole mosaic anew for every tile
-// whenever it paints one, and freezes. Until it is cut (or if it fails) the tiles show the mosaic through CSS.
-function dress() {
-  if (!pics) return;
-  wall.dataset.cut = '';
-  wall.querySelectorAll('[data-id]').forEach((b) => b.append(pics.get(b.dataset.id)));
-}
+// All the pictures are drawn on one canvas under the tiles, which are then bare buttons for the pointer and the keyboard:
+// Safari takes a third of a second to paint 780 pictures one by one. Until the mosaic is in (or if it fails) the tiles
+// show it through CSS.
 async function cut() {
   const img = new Image(); img.src = 'mosaic.webp'; await img.decode();
   const whole = document.createElement('canvas'); whole.width = img.naturalWidth; whole.height = img.naturalHeight; whole.getContext('2d').drawImage(img, 0, 0);
-  const [sc, sr] = data.wide, w = whole.width / sc, h = whole.height / sr;
-  pics = new Map(data.items.map((o) => {
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    c.getContext('2d').drawImage(whole, o.a % sc * w, Math.floor(o.a / sc) * h, w, h, 0, 0, w, h);
-    return [o.id, c];
-  }));
   sheet = whole;
-  dress();
+  wall.append(still); paint();
+  wall.dataset.cut = '';
 }
-// How each tile looks now: its place on the page, its size and how lit it is; null when nothing is to move.
-// Taken before chips(), whose line of text can wrap and push the wall
-const DIM = { colour: .12, time: .22 };   // as in the CSS
-function looks() {
-  if (!sheet || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
-  if (flight) return flight.now;
+const sharp = () => Math.min(devicePixelRatio || 1, 2);
+// One tile on a canvas whose corner is at left, top on the page
+function stamp(g, o, c, left, top, z) {
+  const [sc, sr] = data.wide, w = sheet.width / sc, h = sheet.height / sr;
+  // on whole pixels, as the browser lays the tiles themselves
+  const x = Math.round((c.x - left) * z), y = Math.round((c.y - top) * z), dx = Math.round((c.x + c.s - left) * z) - x, dy = Math.round((c.y + c.s - top) * z) - y;
+  if (c.a < .995) { g.globalAlpha = 1; g.fillStyle = '#14100D'; g.fillRect(x, y, dx, dy); }
+  g.globalAlpha = c.a;
+  g.drawImage(sheet, o.a % sc * w, Math.floor(o.a / sc) * h, w, h, x, y, dx, dy);
+  return [x, y, dx, dy];
+}
+let painted = '';   // the size the wall at rest was painted at
+const size = () => `${wall.clientWidth} ${wall.clientHeight} ${sharp()}`;
+function paint() {
+  if (!sheet) return;
+  const at = wall.getBoundingClientRect(), z = sharp(), now = places(), g = still.getContext('2d');
+  still.width = Math.round(at.width * z); still.height = Math.round(at.height * z);   // also clears it
+  for (const o of data.items) stamp(g, o, now.get(o.id), at.left + scrollX, at.top + scrollY, z);
+  painted = size();
+}
+// How each tile looks at rest: its place on the page, its size and how lit it is
+const DIM = { colour: .12, time: .22 };
+function places() {
   const dim = 'dim' in wall.dataset, low = DIM[wall.dataset.v];
   return new Map([...wall.querySelectorAll('[data-id]')].map((b) => { const q = b.getBoundingClientRect(); return [b.dataset.id, { x: q.left + scrollX, y: q.top + scrollY, s: q.width, a: dim && !b.hasAttribute('data-in') ? low : 1 }]; }));
 }
+// How each tile looks now, even halfway through a move; null when nothing is to move.
+// Taken before chips(), whose line of text can wrap and push the wall
+const looks = () => (!sheet || matchMedia('(prefers-reduced-motion: reduce)').matches ? null : flight ? flight.now : places());
 function land() {
   if (!flight) return;
   cancelAnimationFrame(flight.raf); flight.canvas.remove(); flight = null;
   delete wall.dataset.moving;
 }
-// The wall moves from the looks it had to those it has now. One canvas over it draws every frame, the tiles themselves
+// The wall moves from the looks it had to those it has now. A second canvas over it draws every frame, the one at rest
 // hidden: hundreds of elements animated one by one make Safari stop for a fifth of a second before they start.
 function fly(from, ms) {
   land();
-  const to = from && looks();
-  if (!to) return;
+  if (!from) { paint(); return; }
+  const to = places();
   const at = wall.getBoundingClientRect(), left = at.left + scrollX, top = at.top + scrollY, more = innerHeight / 2;
-  const y0 = Math.max(0, Math.floor(scrollY - more)), y1 = Math.min(document.documentElement.scrollHeight, scrollY + innerHeight + more), z = Math.min(devicePixelRatio || 1, 2);
-  const canvas = document.createElement('canvas'), g = canvas.getContext('2d'), [sc, sr] = data.wide, w = sheet.width / sc, h = sheet.height / sr;
+  const y0 = Math.max(0, Math.floor(scrollY - more)), y1 = Math.min(document.documentElement.scrollHeight, scrollY + innerHeight + more), z = sharp();
+  const canvas = document.createElement('canvas'), g = canvas.getContext('2d');
   canvas.className = 'fly'; canvas.width = Math.round(at.width * z); canvas.height = Math.round((y1 - y0) * z);
   canvas.style.cssText = `top:${y0 - top}px;width:${at.width}px;height:${y1 - y0}px`;
   const near = (p) => p.y + p.s > y0 && p.y < y1;
@@ -143,18 +154,14 @@ function fly(from, ms) {
     for (const { o, p, q } of list) {
       const c = { x: p.x + (q.x - p.x) * e, y: p.y + (q.y - p.y) * e, s: p.s + (q.s - p.s) * e, a: p.a + (q.a - p.a) * e };
       now.set(o.id, c);
-      // on whole pixels, as the browser lays the tiles themselves
-      const x = Math.round((c.x - left) * z), y = Math.round((c.y - y0) * z), dx = Math.round((c.x + c.s - left) * z) - x, dy = Math.round((c.y + c.s - y0) * z) - y;
-      if (c.a < .995) { g.globalAlpha = 1; g.fillStyle = '#14100D'; g.fillRect(x, y, dx, dy); }
-      g.globalAlpha = c.a;
-      g.drawImage(sheet, o.a % sc * w, Math.floor(o.a / sc) * h, w, h, x, y, dx, dy);
+      const [x, y, dx, dy] = stamp(g, o, c, left, y0, z);
       if (o.id === pinned) { g.globalAlpha = 1; g.lineWidth = 2 * z; g.strokeStyle = '#fff'; g.strokeRect(x + z, y + z, dx - 2 * z, dy - 2 * z); }
     }
   };
   draw(0);
   wall.append(canvas); wall.dataset.moving = '';
   let start = null;   // the clock starts with the first frame, not with the click
-  const frame = (t) => { start ??= t; const k = Math.min(1, (t - start) / ms); if (k === 1) { land(); return; } draw(k); flight.raf = requestAnimationFrame(frame); };
+  const frame = (t) => { start ??= t; const k = Math.min(1, (t - start) / ms); if (k === 1) { paint(); land(); return; } draw(k); flight.raf = requestAnimationFrame(frame); };
   flight = { canvas, now, raf: requestAnimationFrame(frame) };
 }
 // Another colour chosen: the tiles fade, and in the «by year» view move to their new places (CSS order).
@@ -225,8 +232,10 @@ document.getElementById('chips').onclick = (e) => {
   const from = looks();
   chips(); relight(from); if (shownId) show(shownId);
 };
-narrow.addEventListener('change', () => { land(); build(); });
-addEventListener('resize', land);
+narrow.addEventListener('change', () => { build(); paint(); });
+const fit = () => { if (sheet && size() !== painted && !flight) paint(); };
+addEventListener('resize', () => { if (flight) { land(); paint(); } else fit(); });
+new ResizeObserver(fit).observe(wall);
 document.getElementById('views').onclick = (e) => {
   const b = e.target.closest('[data-v]'); if (!b) return;
   view = b.dataset.v;
