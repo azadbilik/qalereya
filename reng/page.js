@@ -211,15 +211,20 @@ function show(id) {
     <div class="row"><a href="/qalereya/p/${encodeURIComponent(o.id)}/">${t('open')}</a>${pinned === id ? `<button type="button" class="close">${t('close')}</button>` : ''}</div></div>`;
   card.scrollTop = 0;
 }
+// Unpinned with a mouse or the keyboard, the picture is still pointed at and its card stays; a finger points at nothing
+let touch = false;
+wall.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });
+addEventListener('keydown', () => { touch = false; });
 function pin(id) {
   pinned = pinned === id ? null : id;
   wall.querySelectorAll('[aria-pressed="true"]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
   if (pinned) wall.querySelector(`[data-id="${CSS.escape(pinned)}"]`)?.setAttribute('aria-pressed', 'true');
-  show(pinned ?? id);
+  show(pinned ?? (touch ? null : id));
 }
 wall.addEventListener('pointerover', (e) => { const b = e.target.closest('[data-id]'); if (b && !pinned && e.pointerType === 'mouse') show(b.dataset.id); });
 wall.addEventListener('pointerleave', () => { if (!pinned) show(null); });
-wall.addEventListener('focusin', (e) => { const b = e.target.closest('[data-id]'); if (b && !pinned) show(b.dataset.id); });
+// not for a finger: the card would open under it before the tap is done, and take the tap
+wall.addEventListener('focusin', (e) => { const b = e.target.closest('[data-id]'); if (b && !pinned && !touch) show(b.dataset.id); });
 wall.addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) pin(b.dataset.id); });
 const unpin = () => { if (!pinned) return; pin(pinned); show(null); };
 card.addEventListener('click', (e) => { if (e.target.closest('.close')) unpin(); });
