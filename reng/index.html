@@ -50,8 +50,11 @@
   .wall { display: grid; grid-template-columns: repeat(var(--cols, 39), 1fr); aspect-ratio: 39 / 20; position: relative; isolation: isolate; }
   .wall::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--back, 100%); z-index: -1; background: #14100D; }
   .wall[data-switched]::before { transition: opacity .7s; }
-  .wall button { aspect-ratio: 1; background-image: url(mosaic.webp); background-size: calc(var(--sheet-cols) * 100%) calc(var(--sheet-rows) * 100%); background-position: var(--x) var(--y); border-radius: 0; transition: opacity .2s, filter .2s; }
-  .wall button:hover, .wall button:focus-visible, .wall button[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: -2px; box-shadow: inset 0 0 0 3.5px rgb(20 16 13 / .85); position: relative; z-index: 1; }
+  .wall button { aspect-ratio: 1; background-image: url(mosaic.webp); background-size: calc(var(--sheet-cols) * 100%) calc(var(--sheet-rows) * 100%); background-position: var(--x) var(--y); border-radius: 0; transition: opacity .45s, filter .45s; }
+  .wall button:hover, .wall button:focus-visible, .wall button[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: -2px; position: relative; z-index: 1; }
+  .wall button:hover::after, .wall button:focus-visible::after, .wall button[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3.5px rgb(20 16 13 / .85); }
+  .wall[data-cut] button { background-image: none; }
+  .wall canvas { display: block; width: 100%; height: 100%; }
   .wall[data-dim] button:not([data-in]) { opacity: .12; }
   .wall[data-v="time"] { display: block; aspect-ratio: auto; }
   .wall[data-v="time"]::before { opacity: 0; }

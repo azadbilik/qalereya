@@ -47,6 +47,7 @@ const T = {
 };
 const t = (k) => T[lang][k];
 let data = null, fam = FAMILIES.some(([id]) => id === params.get('c')) ? params.get('c') : null, pinned = null, shownId = null, view = params.get('v') === 'time' ? 'time' : 'colour';
+let pics = null;   // id → the tile's own small canvas, once the mosaic is cut
 let slides = [];   // the tiles' running moves
 const SPAN = 25;   // years in one row of the «by year» view
 const narrow = matchMedia('(max-width: 40rem)');
@@ -84,17 +85,36 @@ function build() {
     wall.style.setProperty('--cols', cols);
     wall.innerHTML = [...data.items].sort((p, q) => p[key] - q[key]).map((o) => tile(o, o[key], `grid-area:${Math.floor(o[key] / cols) + 1}/${o[key] % cols + 1};`)).join('');
   }
+  dress();
   tabStop();
+}
+// Each tile gets its own small picture, cut once from the mosaic: Safari scales the whole mosaic anew for every tile
+// in every frame of a slide, and freezes. Until it is cut (or if it fails) the tiles show the mosaic through CSS.
+function dress() {
+  if (!pics) return;
+  wall.dataset.cut = '';
+  wall.querySelectorAll('[data-id]').forEach((b) => b.append(pics.get(b.dataset.id)));
+}
+async function cut() {
+  const sheet = new Image(); sheet.src = 'mosaic.webp'; await sheet.decode();
+  const [sc, sr] = data.wide, w = sheet.naturalWidth / sc, h = sheet.naturalHeight / sr;
+  pics = new Map(data.items.map((o) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(sheet, o.a % sc * w, Math.floor(o.a / sc) * h, w, h, 0, 0, w, h);
+    return [o.id, c];
+  }));
+  dress();
 }
 // Where the tiles are now (id → box), for glide(); null when they are not to move. Taken before chips(), whose line of text can wrap and push the wall
 const places = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? null : new Map([...wall.querySelectorAll('[data-id]')].map((b) => [b.dataset.id, b.getBoundingClientRect()])));
 // The tiles slide to where they now belong from where they were, growing or shrinking on the way
 function glide(from, duration) {
   if (!from) return;
+  const seen = (r) => r.bottom > 0 && r.top < innerHeight;
   slides.forEach((a) => a.cancel());   // one still running has given its place to «from»
   const moves = [...wall.querySelectorAll('[data-id]')].map((b) => [b, from.get(b.dataset.id), b.getBoundingClientRect()]);
   slides = moves.flatMap(([b, p, q]) => {
-    if (!p) return [];
+    if (!p || (!seen(p) && !seen(q))) return [];   // out of sight before and after: no need to move it
     const x = p.left - q.left, y = p.top - q.top, z = p.width / q.width;
     return x || y || Math.abs(z - 1) > .001 ? [b.animate([{ transformOrigin: '0 0', transform: `translate(${x}px, ${y}px) scale(${z})` }, { transformOrigin: '0 0', transform: 'none' }], { duration, easing: 'cubic-bezier(.2, .7, .2, 1)' })] : [];
   });
@@ -211,5 +231,5 @@ document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('clic
   applyLang();
 }));
 applyLang();
-fetch('colours.json').then((r) => r.json()).then((d) => { data = d; applyLang(); build(); }).catch(() => { document.getElementById('said').textContent = t('failed'); });
+fetch('colours.json').then((r) => r.json()).then((d) => { data = d; applyLang(); build(); cut().catch(() => {}); }).catch(() => { document.getElementById('said').textContent = t('failed'); });
 })();
