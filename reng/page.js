@@ -48,7 +48,8 @@ const T = {
 const t = (k) => T[lang][k];
 let data = null, fam = FAMILIES.some(([id]) => id === params.get('c')) ? params.get('c') : null, pinned = null, shownId = null, view = params.get('v') === 'time' ? 'time' : 'colour';
 let pics = null;   // id → the tile's own small canvas, once the mosaic is cut
-let slides = [];   // the tiles' running moves
+let sheet = null;   // the mosaic as a canvas
+let flight = null;   // the wall's running move: see fly()
 const SPAN = 25;   // years in one row of the «by year» view
 const narrow = matchMedia('(max-width: 40rem)');
 const wall = document.getElementById('wall'), card = document.getElementById('card');
@@ -64,6 +65,7 @@ function tabStop() {   // one stop for Tab; the arrows move inside
 
 function build() {
   if (!data) return;
+  land();
   const [sc, sr] = data.wide, wide = !narrow.matches;
   const lit = litIds();
   const tile = (o, k, area) => `<button type="button" data-id="${esc(o.id)}" data-k="${k}"${lit?.has(o.id) ? ' data-in' : ''} aria-pressed="${o.id === pinned}" tabindex="-1" aria-label="${esc(o.title)}" style="${area}--x:${(o.a % sc / (sc - 1) * 100).toFixed(3)}%;--y:${(Math.floor(o.a / sc) / (sr - 1) * 100).toFixed(3)}%"></button>`;
@@ -89,38 +91,73 @@ function build() {
   tabStop();
 }
 // Each tile gets its own small picture, cut once from the mosaic: Safari scales the whole mosaic anew for every tile
-// in every frame of a slide, and freezes. Until it is cut (or if it fails) the tiles show the mosaic through CSS.
+// whenever it paints one, and freezes. Until it is cut (or if it fails) the tiles show the mosaic through CSS.
 function dress() {
   if (!pics) return;
   wall.dataset.cut = '';
   wall.querySelectorAll('[data-id]').forEach((b) => b.append(pics.get(b.dataset.id)));
 }
 async function cut() {
-  const sheet = new Image(); sheet.src = 'mosaic.webp'; await sheet.decode();
-  const [sc, sr] = data.wide, w = sheet.naturalWidth / sc, h = sheet.naturalHeight / sr;
+  const img = new Image(); img.src = 'mosaic.webp'; await img.decode();
+  const whole = document.createElement('canvas'); whole.width = img.naturalWidth; whole.height = img.naturalHeight; whole.getContext('2d').drawImage(img, 0, 0);
+  const [sc, sr] = data.wide, w = whole.width / sc, h = whole.height / sr;
   pics = new Map(data.items.map((o) => {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
-    c.getContext('2d').drawImage(sheet, o.a % sc * w, Math.floor(o.a / sc) * h, w, h, 0, 0, w, h);
+    c.getContext('2d').drawImage(whole, o.a % sc * w, Math.floor(o.a / sc) * h, w, h, 0, 0, w, h);
     return [o.id, c];
   }));
+  sheet = whole;
   dress();
 }
-// Where the tiles are now (id → box), for glide(); null when they are not to move. Taken before chips(), whose line of text can wrap and push the wall
-const places = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? null : new Map([...wall.querySelectorAll('[data-id]')].map((b) => [b.dataset.id, b.getBoundingClientRect()])));
-// The tiles slide to where they now belong from where they were, growing or shrinking on the way
-function glide(from, duration) {
-  if (!from) return;
-  const seen = (r) => r.bottom > 0 && r.top < innerHeight;
-  slides.forEach((a) => a.cancel());   // one still running has given its place to «from»
-  const moves = [...wall.querySelectorAll('[data-id]')].map((b) => [b, from.get(b.dataset.id), b.getBoundingClientRect()]);
-  slides = moves.flatMap(([b, p, q]) => {
-    if (!p || (!seen(p) && !seen(q))) return [];   // out of sight before and after: no need to move it
-    const x = p.left - q.left, y = p.top - q.top, z = p.width / q.width;
-    return x || y || Math.abs(z - 1) > .001 ? [b.animate([{ transformOrigin: '0 0', transform: `translate(${x}px, ${y}px) scale(${z})` }, { transformOrigin: '0 0', transform: 'none' }], { duration, easing: 'cubic-bezier(.2, .7, .2, 1)' })] : [];
-  });
+// How each tile looks now: its place on the page, its size and how lit it is; null when nothing is to move.
+// Taken before chips(), whose line of text can wrap and push the wall
+const DIM = { colour: .12, time: .22 };   // as in the CSS
+function looks() {
+  if (!sheet || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  if (flight) return flight.now;
+  const dim = 'dim' in wall.dataset, low = DIM[wall.dataset.v];
+  return new Map([...wall.querySelectorAll('[data-id]')].map((b) => { const q = b.getBoundingClientRect(); return [b.dataset.id, { x: q.left + scrollX, y: q.top + scrollY, s: q.width, a: dim && !b.hasAttribute('data-in') ? low : 1 }]; }));
 }
-// Another colour chosen: the tiles stay, so they fade (CSS), and in the «by year» view slide to their new places.
-// The places change through CSS order: moving the elements themselves would cut the fade short.
+function land() {
+  if (!flight) return;
+  cancelAnimationFrame(flight.raf); flight.canvas.remove(); flight = null;
+  delete wall.dataset.moving;
+}
+// The wall moves from the looks it had to those it has now. One canvas over it draws every frame, the tiles themselves
+// hidden: hundreds of elements animated one by one make Safari stop for a fifth of a second before they start.
+function fly(from, ms) {
+  land();
+  const to = from && looks();
+  if (!to) return;
+  const at = wall.getBoundingClientRect(), left = at.left + scrollX, top = at.top + scrollY, more = innerHeight / 2;
+  const y0 = Math.max(0, Math.floor(scrollY - more)), y1 = Math.min(document.documentElement.scrollHeight, scrollY + innerHeight + more), z = Math.min(devicePixelRatio || 1, 2);
+  const canvas = document.createElement('canvas'), g = canvas.getContext('2d'), [sc, sr] = data.wide, w = sheet.width / sc, h = sheet.height / sr;
+  canvas.className = 'fly'; canvas.width = Math.round(at.width * z); canvas.height = Math.round((y1 - y0) * z);
+  canvas.style.cssText = `top:${y0 - top}px;width:${at.width}px;height:${y1 - y0}px`;
+  const near = (p) => p.y + p.s > y0 && p.y < y1;
+  const list = data.items.map((o) => ({ o, p: from.get(o.id) ?? to.get(o.id), q: to.get(o.id) })).filter(({ p, q }) => near(p) || near(q)).sort((m, n) => m.q.a - n.q.a);   // the lit ones on top
+  const now = new Map(to);
+  const draw = (t) => {
+    const e = 1 - (1 - t) ** 3;
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    for (const { o, p, q } of list) {
+      const c = { x: p.x + (q.x - p.x) * e, y: p.y + (q.y - p.y) * e, s: p.s + (q.s - p.s) * e, a: p.a + (q.a - p.a) * e };
+      now.set(o.id, c);
+      // on whole pixels, as the browser lays the tiles themselves
+      const x = Math.round((c.x - left) * z), y = Math.round((c.y - y0) * z), dx = Math.round((c.x + c.s - left) * z) - x, dy = Math.round((c.y + c.s - y0) * z) - y;
+      if (c.a < .995) { g.globalAlpha = 1; g.fillStyle = '#14100D'; g.fillRect(x, y, dx, dy); }
+      g.globalAlpha = c.a;
+      g.drawImage(sheet, o.a % sc * w, Math.floor(o.a / sc) * h, w, h, x, y, dx, dy);
+      if (o.id === pinned) { g.globalAlpha = 1; g.lineWidth = 2 * z; g.strokeStyle = '#fff'; g.strokeRect(x + z, y + z, dx - 2 * z, dy - 2 * z); }
+    }
+  };
+  draw(0);
+  wall.append(canvas); wall.dataset.moving = '';
+  let start = null;   // the clock starts with the first frame, not with the click
+  const frame = (t) => { start ??= t; const k = Math.min(1, (t - start) / ms); if (k === 1) { land(); return; } draw(k); flight.raf = requestAnimationFrame(frame); };
+  flight = { canvas, now, raf: requestAnimationFrame(frame) };
+}
+// Another colour chosen: the tiles fade, and in the «by year» view move to their new places (CSS order).
 function relight(from) {
   if (!data) return;
   const lit = litIds(), tiles = [...wall.querySelectorAll('[data-id]')];
@@ -136,7 +173,7 @@ function relight(from) {
     }
   }
   tabStop();
-  glide(from, 450);
+  fly(from, 450);
 }
 // The other view chosen: the wall is laid out anew and each picture slides over from its old place
 function switchView(from) {
@@ -145,7 +182,7 @@ function switchView(from) {
   wall.dataset.switched = '';
   build();
   if (from) wall.querySelectorAll('.band h3').forEach((h) => h.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700 }));
-  glide(from, 700);
+  fly(from, 700);
 }
 function chips() {
   document.getElementById('chips').innerHTML = `<button type="button" data-c="" aria-pressed="${!fam}">${t('all')}</button>` +
@@ -185,16 +222,17 @@ document.getElementById('chips').onclick = (e) => {
   fam = b.dataset.c || null;
   const q = new URLSearchParams(location.search); if (fam) q.set('c', fam); else q.delete('c');
   history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
-  const from = view === 'time' ? places() : null;
+  const from = looks();
   chips(); relight(from); if (shownId) show(shownId);
 };
-narrow.addEventListener('change', build);
+narrow.addEventListener('change', () => { land(); build(); });
+addEventListener('resize', land);
 document.getElementById('views').onclick = (e) => {
   const b = e.target.closest('[data-v]'); if (!b) return;
   view = b.dataset.v;
   const q = new URLSearchParams(location.search); if (view === 'time') q.set('v', 'time'); else q.delete('v');
   history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
-  const from = places();
+  const from = looks();
   chips(); switchView(from);
 };
 // Arrow keys walk the wall: one tile is in the Tab order at a time
