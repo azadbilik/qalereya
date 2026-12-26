@@ -140,20 +140,23 @@ function fly(from, ms) {
   land();
   if (!from) { paint(); return; }
   const to = places();
-  const at = wall.getBoundingClientRect(), left = at.left + scrollX, top = at.top + scrollY, more = innerHeight / 2;
-  const y0 = Math.max(0, Math.floor(scrollY - more)), y1 = Math.min(document.documentElement.scrollHeight, scrollY + innerHeight + more), z = sharp();
+  const at = wall.getBoundingClientRect(), left = at.left + scrollX, top = at.top + scrollY;
+  // the canvas is two screens high and follows the reader, who may scroll on before the move is over
+  const page = document.documentElement.scrollHeight, high = Math.min(page, innerHeight * 2), z = sharp();
   const canvas = document.createElement('canvas'), g = canvas.getContext('2d');
-  canvas.className = 'fly'; canvas.width = Math.round(at.width * z); canvas.height = Math.round((y1 - y0) * z);
-  canvas.style.cssText = `top:${y0 - top}px;width:${at.width}px;height:${y1 - y0}px`;
-  const near = (p) => p.y + p.s > y0 && p.y < y1;
-  const list = data.items.map((o) => ({ o, p: from.get(o.id) ?? to.get(o.id), q: to.get(o.id) })).filter(({ p, q }) => near(p) || near(q)).sort((m, n) => m.q.a - n.q.a);   // the lit ones on top
+  canvas.className = 'fly'; canvas.width = Math.round(at.width * z); canvas.height = Math.round(high * z);
+  canvas.style.cssText = `top:0;width:${at.width}px;height:${high}px`;
+  const list = data.items.map((o) => ({ o, p: from.get(o.id) ?? to.get(o.id), q: to.get(o.id) })).sort((m, n) => m.q.a - n.q.a);   // the lit ones on top
   const now = new Map(to);
   const draw = (t) => {
     const e = 1 - (1 - t) ** 3;
+    const y0 = Math.max(0, Math.min(Math.floor(scrollY - (high - innerHeight) / 2), page - high));
+    canvas.style.transform = `translateY(${y0 - top}px)`;
     g.clearRect(0, 0, canvas.width, canvas.height);
     for (const { o, p, q } of list) {
       const c = { x: p.x + (q.x - p.x) * e, y: p.y + (q.y - p.y) * e, s: p.s + (q.s - p.s) * e, a: p.a + (q.a - p.a) * e };
       now.set(o.id, c);
+      if (c.y + c.s < y0 || c.y > y0 + high) continue;
       const [x, y, dx, dy] = stamp(g, o, c, left, y0, z);
       if (o.id === pinned) { g.globalAlpha = 1; g.lineWidth = 2 * z; g.strokeStyle = '#fff'; g.strokeRect(x + z, y + z, dx - 2 * z, dy - 2 * z); }
     }
@@ -162,7 +165,7 @@ function fly(from, ms) {
   wall.append(canvas); wall.dataset.moving = '';
   let start = null;   // the clock starts with the first frame, not with the click
   const frame = (t) => { start ??= t; const k = Math.min(1, (t - start) / ms); if (k === 1) { paint(); land(); return; } draw(k); flight.raf = requestAnimationFrame(frame); };
-  flight = { canvas, now, raf: requestAnimationFrame(frame) };
+  flight = { canvas, now, width: wall.clientWidth, raf: requestAnimationFrame(frame) };
 }
 // Another colour chosen: the tiles fade, and in the «by year» view move to their new places (CSS order).
 function relight(from) {
@@ -239,7 +242,8 @@ document.getElementById('chips').onclick = (e) => {
 };
 narrow.addEventListener('change', () => { build(); paint(); });
 const fit = () => { if (sheet && size() !== painted && !flight) paint(); };
-addEventListener('resize', () => { if (flight) { land(); paint(); } else fit(); });
+// a phone's toolbar folding away as the reader scrolls is a resize too: that must not cut a move short
+addEventListener('resize', () => { if (!flight) fit(); else if (flight.width !== wall.clientWidth) { land(); paint(); } });
 new ResizeObserver(fit).observe(wall);
 document.getElementById('views').onclick = (e) => {
   const b = e.target.closest('[data-v]'); if (!b) return;
